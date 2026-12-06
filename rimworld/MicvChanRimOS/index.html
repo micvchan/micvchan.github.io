@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RimOS · RimWorld Mods</title>
+<meta name="description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanRimOS/">
+<link rel="icon" href="https://micvchan.github.io/og.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MicvChan Mods">
+<meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanRimOS/">
+<meta property="og:title" content="RimOS · RimWorld Mods">
+<meta property="og:description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<meta property="og:image" content="https://micvchan.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RimOS · RimWorld Mods">
+<meta name="twitter:description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<meta name="twitter:image" content="https://micvchan.github.io/og.png">
+<style>
+  :root{
+    --bg:#0d151d; --card:#16212b; --card2:#1b2833; --line:#25384a;
+    --txt:#e6edf3; --dim:#8ba3b8; --faint:#6b8299;
+    --blue:#4da3ff; --green:#48d1a4; --orange:#ffa94d; --red:#ff6b6b; --purple:#b98cff;
+    --spring:cubic-bezier(.2,1.34,.35,1); --press:cubic-bezier(.34,.66,.3,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);line-height:1.8;font-size:16px;
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 20px 60px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .bar a{color:var(--blue);text-decoration:none;font-size:14px;display:inline-block;
+    transition:transform .5s var(--spring),color .18s}
+  .bar a:hover{text-decoration:underline;transform:translateX(-2px)}
+  .bar a:active{transform:translateX(-2px) scale(.94);transition:transform .13s var(--press),color .18s}
+  .langs{display:flex;gap:4px;flex-wrap:wrap}
+  .lang{background:transparent;border:1px solid var(--line);color:var(--dim);cursor:pointer;
+    padding:4px 10px;border-radius:6px;font-size:13px;font-family:inherit;
+    transition:transform .5s var(--spring),background .18s,border-color .18s,color .18s}
+  .lang:hover{color:var(--txt);border-color:#33506b;transform:translateY(-1.5px)}
+  .lang:active{transform:translateY(-1px) scale(.92);transition:transform .13s var(--press),background .18s,border-color .18s,color .18s}
+  .lang.on{background:#2f7fd4;border-color:var(--blue);color:#fff;font-weight:600}
+  .cover{display:block;width:100%;max-height:360px;object-fit:contain;background:#080c11;
+    border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+  .cover.ph{height:220px;display:flex;align-items:center;justify-content:center;font-size:56px;
+    font-weight:800;color:#22303d;text-transform:uppercase;
+    background:linear-gradient(135deg,#0d141c,#131c26 55%,#0d141c);border:1px solid var(--line);border-radius:12px}
+  h1{margin:0 0 6px;font-size:27px;line-height:1.35;letter-spacing:.2px}
+  .ids{font-family:Consolas,monospace;font-size:13px;color:var(--faint);overflow-wrap:anywhere;margin-bottom:12px}
+  .row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .pill{font-size:12.5px;padding:5px 11px;border-radius:99px;font-weight:600;white-space:nowrap}
+  .p-done{background:rgba(72,209,164,.16);color:var(--green)}
+  .p-doing{background:rgba(255,169,77,.16);color:var(--orange)}
+  .p-paused{background:rgba(140,160,180,.14);color:var(--dim)}
+  .p-pub{background:rgba(77,163,255,.16);color:var(--blue)}
+  .p-key{background:rgba(185,140,255,.14);color:var(--purple)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 22px}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;
+    padding:9px 15px;border-radius:9px;border:1px solid var(--line);color:var(--dim);background:var(--card);
+    transition:transform .5s var(--spring),background .18s,border-color .18s,color .18s}
+  .btn:hover{color:var(--txt);border-color:#33506b;transform:translateY(-1.5px)}
+  .btn:active{transform:translateY(-1px) scale(.96);transition:transform .13s var(--press),background .18s,border-color .18s,color .18s}
+  .btn.pri{background:#2f7fd4;border-color:#2f7fd4;color:#fff}
+  .btn.pri:hover{background:#3b8ee6}
+  .btn.git{color:var(--green);border-color:rgba(72,209,164,.3);background:rgba(72,209,164,.08)}
+  section{margin-bottom:22px}
+  h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
+  .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
+  .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
+  .kv{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:14px 0 6px}
+  .kv b{color:var(--txt);font-weight:600}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:14px}
+  .nav a{color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:8px 13px}
+  .nav a:hover{color:var(--txt);border-color:#33506b}
+  .giscus{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;margin-top:12px}
+  .giscus .giscus-frame{width:100%;border:0;min-height:280px;display:block}
+  footer{color:var(--faint);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+  [data-lg]{display:none}
+  [data-lg].on{display:block}
+  @media(max-width:660px){ .wrap{padding:12px 14px 44px} h1{font-size:22px} .cover{max-height:220px} }
+  .snav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;padding:9px 18px;
+    margin:-16px -16px 18px;background:rgba(13,21,29,.74);backdrop-filter:blur(18px) saturate(1.4);
+    border-bottom:1px solid rgba(255,255,255,.07)}
+  .snav .bn{font-weight:700;color:var(--txt);text-decoration:none;font-size:15px;flex:none}
+  .snav .bn i{color:var(--blue);font-style:normal}
+  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .snav nav::-webkit-scrollbar{display:none}
+  .snav nav a{padding:6px 10px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:13.5px;
+    white-space:nowrap;transition:color .2s,background .2s}
+  .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+  .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
+  @media(max-width:660px){ .snav{padding:8px 12px;gap:10px;margin:-14px -14px 16px}
+    .snav nav a{padding:5px 8px;font-size:13px} }
+</style>
+</head>
+<body>
+<nav class="snav" id="snav" aria-label="站点导航">
+  <a class="bn" href="/">MicvChan</a>
+  <nav>
+    <a href="/" data-z="首页" data-e="Home"></a>
+    <a href="/posts/" data-z="文章" data-e="Writing"></a>
+    <a href="/#grid" class="on" data-z="模组" data-e="Mods"></a>
+    <a href="/notes/" data-z="随手记" data-e="Notes"></a>
+    <a href="/about/" data-z="关于" data-e="About"></a>
+  </nav>
+</nav>
+<div class="wrap">
+  <div class="bar">
+    <a href="https://micvchan.github.io/">← 全部模组</a>
+    <div class="langs" id="langs"><button class="lang" data-l="zh">中文</button><button class="lang" data-l="en">EN</button></div>
+  </div>
+
+  <div class="cover ph">R</div>
+
+  <h1>RimOS 桌面</h1>
+  <div class="ids">MicvChanRimOS · local.micvchan.rimos</div>
+  <div class="row"><span class="pill p-doing">进行中</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
+  <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20RimOS%20%E6%A1%8C%E9%9D%A2&amp;mod=RimOS%20%E6%A1%8C%E9%9D%A2&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
+
+  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。
+
+按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。
+
+现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / 作者 / 版本 / 来源 / 目录，只读不改 ModsConfig）、日志（从 Player.log 挑出行首 ERROR 的最后 300 行，可刷新重读）、关于。
+
+后续接模组启停与拖拽排序、以及接入其他模组的管理面板。</div><div class="kv"><span>最新版本 <b>0.4.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-07</b></span><span>分类 <b>界面</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div><h2>更新改动了什么</h2><div class="chg"><b>0.4.0 — unreleased</b><li>· **Frozen frosted glass** (`Frost.cs`). When the shell opens, one frame of the game world is</li><li>· Capture has to happen after `WaitForEndOfFrame`; reading the screen inside `OnGUI` is refused.</li></div></div><div data-lg="en"><h2>About</h2><div class="body">A phone-style full-screen shell layered over the vanilla UI, visually modelled on ColorOS 17: frosted glass cards, rounded icons, a bottom capsule dock.
+
+Toggle it with F8 or the small capsule in the bottom-right corner.
+
+It opens as a full-screen window while the vanilla interface stays untouched underneath — no scrim, no input capture once closed.
+
+Three apps ship today: mod management (lists every installed mod, searchable, showing packageId, author, version, source and folder, read-only and never editing ModsConfig), log (pulls the last 300 lines starting with ERROR from Player.log, refreshable), and about.
+
+Enable/disable plus drag reordering, and plugging other mods&#x27; panels in, come next.</div><div class="kv"><span>Latest <b>0.4.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-07</b></span><span>Category <b>Interface</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div><h2>What&#x27;s changed</h2><div class="chg"><b>0.4.0 — unreleased</b><li>· **Frozen frosted glass** (`Frost.cs`). When the shell opens, one frame of the game world is</li><li>· Capture has to happen after `WaitForEndOfFrame`; reading the screen inside `OnGUI` is refused.</li></div></div></div>
+
+  <h2 id="talkh"></h2>
+  <div class="giscus">
+    <script src="https://giscus.app/client.js"
+      data-repo="micvchan/mods" data-repo-id="R_kgDOWIkVSg"
+      data-category="Announcements" data-category-id="DIC_kwDOWIkVSs4DMyfi"
+      data-mapping="pathname" data-strict="0" data-reactions-enabled="1"
+      data-emit-metadata="0" data-input-position="bottom" data-theme="dark_dimmed"
+      data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
+  </div>
+
+  <div class="nav"><a href="https://micvchan.github.io/rimworld/MicvChanLoadout/">← 上一个</a><a href="https://micvchan.github.io/rimworld/MicvChanTeamBuildFix/">下一个 →</a></div>
+  <footer>RimWorld · 作者 micvchan · 本页由脚本从模组元数据生成</footer>
+</div>
+
+<script>
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const GL = {zh:"zh-CN", en:"en"};
+let lg = new URLSearchParams(location.search).get("lang")
+      || (localStorage.getItem("micv_lang"))
+      || (navigator.language || "en").slice(0,2).toLowerCase();
+if(!TT[lg]) lg = "en";
+let giscusLang = "zh-CN";
+
+function snavApply(){
+  var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var els = document.querySelectorAll("#snav [data-e]");
+  for(var i = 0; i < els.length; i++){
+    var a = els[i];
+    a.textContent = en ? a.getAttribute("data-e") : a.getAttribute("data-z");
+  }
+}
+function applyLang(){
+  document.querySelectorAll("[data-lg]").forEach(el => el.classList.toggle("on", el.dataset.lg === lg));
+  document.querySelectorAll(".lang").forEach(b => b.classList.toggle("on", b.dataset.l === lg));
+  document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
+  snavApply();
+  document.getElementById("talkh").textContent = TT[lg].talk;
+  try { localStorage.setItem("micv_lang", lg); } catch(e){}
+  const gl = GL[lg] || "en";
+  if(gl !== giscusLang){
+    giscusLang = gl;
+    const f = document.querySelector("#lgbody ~ * iframe, .giscus iframe");
+    if(f && f.contentWindow) f.contentWindow.postMessage({giscus:{setConfig:{lang:gl}}}, "https://giscus.app");
+  }
+}
+document.getElementById("langs").addEventListener("click", e => {
+  const b = e.target.closest(".lang"); if(!b) return;
+  lg = b.dataset.l;
+  const u = new URL(location.href); u.searchParams.set("lang", lg); history.replaceState(null, "", u);
+  applyLang();
+});
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy]"); if(!c) return;
+  const t = location.origin + location.pathname + "?lang=" + lg;
+  const done = () => { const o = c.textContent; c.textContent = TT[lg].ok; setTimeout(()=>c.textContent=o,1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else done();
+});
+applyLang();
+</script>
+</body>
+</html>

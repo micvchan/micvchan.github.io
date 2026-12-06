@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>随手记 · MicvChan</title>
+<meta name="description" content="随手写的短句，关于模组、站点和折腾。">
+<link rel="canonical" href="https://micvchan.github.io/notes/">
+<link rel="icon" href="/og.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://micvchan.github.io/notes/">
+<meta property="og:title" content="随手记 · MicvChan">
+<meta property="og:description" content="随手写的短句，关于模组、站点和折腾。">
+<meta property="og:image" content="https://micvchan.github.io/og.png">
+<style>
+  :root{
+    --bg:#0d151d; --txt:#e6edf3; --dim:#8ba3b8; --faint:#6b8299;
+    --blue:#4da3ff; --green:#48d1a4; --line:#25384a; --glass:rgba(255,255,255,.045);
+    --spring:cubic-bezier(.2,1.34,.35,1); --press:cubic-bezier(.34,.66,.3,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--txt);font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+  a{color:var(--blue)}
+  .aurora{position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:-1;filter:blur(70px);opacity:.5;pointer-events:none}
+  .aurora i{position:absolute;display:block;border-radius:50%}
+  .aurora i:nth-child(1){width:38vw;height:38vw;left:4%;top:2%;background:rgba(77,163,255,.32)}
+  .aurora i:nth-child(2){width:30vw;height:30vw;right:8%;top:6%;background:rgba(185,140,255,.26)}
+  .aurora i:nth-child(3){width:26vw;height:26vw;left:38%;top:18%;background:rgba(72,209,164,.13)}
+  .snav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:9px 18px;
+    background:rgba(13,21,29,.74);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.07)}
+  .snav .bn{font-weight:700;color:var(--txt);text-decoration:none;font-size:15px;flex:none}
+  .snav .bn i{color:var(--blue);font-style:normal}
+  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .snav nav::-webkit-scrollbar{display:none}
+  .snav nav a{padding:6px 10px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:13.5px;
+    white-space:nowrap;transition:color .2s,background .2s,scale .2s var(--press)}
+  .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+  .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
+  .snav nav a:active{scale:.95}
+  .lgbox{display:flex;gap:2px;flex:none;margin-left:4px}
+  .lg{padding:5px 9px;border-radius:8px;border:1px solid transparent;background:none;color:var(--faint);
+    font:inherit;font-size:12.5px;cursor:pointer;transition:color .2s,border-color .2s,scale .2s var(--press)}
+  .lg:hover{color:var(--txt)}
+  .lg.on{color:var(--txt);border-color:var(--line);background:var(--glass)}
+  .lg:active{scale:.94}
+  .wrap{max-width:760px;margin:0 auto;padding:34px 20px 80px}
+  h1{font-size:28px;margin:0 0 18px;letter-spacing:.3px}
+  h2{font-size:19px;margin:26px 0 10px}
+  p{margin:0 0 14px;color:#d3dee8}
+  ul{margin:0 0 14px;padding-left:22px;color:#d3dee8}
+  code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.92em}
+  blockquote{margin:0 0 14px;padding:2px 0 2px 14px;border-left:2px solid var(--line);color:var(--dim)}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
+  .links a{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
+    color:var(--txt);text-decoration:none;font-size:13.5px;
+    transition:border-color .2s,translate .25s var(--spring),scale .13s var(--press)}
+  .links a:hover{border-color:rgba(77,163,255,.5);translate:0 -2px}
+  .links a:active{scale:.96}
+  .now{display:flex;gap:9px;align-items:baseline;color:var(--faint);font-size:13.5px;margin:6px 0 0}
+  .now b{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;
+    box-shadow:0 0 0 3px rgba(72,209,164,.16);translate:0 -1px}
+  ul.notes{list-style:none;padding:0;margin:0}
+  ul.notes li{border-left:2px solid var(--line);padding:0 0 2px 16px;margin:0 0 22px}
+  ul.notes time{display:block;font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:4px}
+  ul.notes p{margin:0}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);
+    color:var(--faint);font-size:12.5px}
+  footer a{color:var(--faint)}
+  .z,.e{display:none}
+  html[lang^="zh"] .z{display:revert}
+  html[lang^="en"] .e{display:revert}
+  @media(max-width:660px){ .snav{padding:8px 12px;gap:10px} .snav nav a{padding:5px 8px;font-size:13px}
+    .wrap{padding:22px 14px 60px} h1{font-size:23px} body{font-size:15px} }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="snav" id="snav" aria-label="站点导航"><a class="bn" href="/">MicvChan</a><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/#grid" data-z="模组" data-e="Mods"></a><a href="/notes/" class="on" data-z="随手记" data-e="Notes"></a><a href="/about/" data-z="关于" data-e="About"></a></nav><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span></nav>
+<div class="wrap">
+<h1><span class="z">随手记</span><span class="e">Notes</span></h1>
+<p class="z">想起一句就写一句，不攒。</p><p class="e">Short thoughts, written as they come.</p>
+<ul class="notes"><li><time>2026-12-07</time><p><span class="z">站点从 /mods/ 搬到根目录，只留中文和英文，俄日韩全删了。</span><span class="e">Moved the site from /mods/ to the root, and cut it down to Chinese and English.</span></p></li><li><time>2026-12-07</time><p><span class="z">文章页那个进度环滑到底老差一小截，是评论框加载完把页面撑高了，改成到底就收口。</span><span class="e">The reading ring kept a small gap at the bottom — the comment box grows the page after load. Now it closes on reaching the end.</span></p></li><li><time>2026-12-07</time><p><span class="z">卡片开始跟着手指歪，最多五度。歪太狠会晕，先这么放着。</span><span class="e">Cards now tilt toward the pointer, five degrees at most. More than that feels seasick.</span></p></li></ul>
+<footer>micvchan · <a href="/"><span class="z">看板</span><span class="e">Home</span></a> /
+  <a href="/posts/"><span class="z">文章</span><span class="e">Writing</span></a> /
+  <a href="/notes/"><span class="z">随手记</span><span class="e">Notes</span></a> /
+  <a href="/about/"><span class="z">关于</span><span class="e">About</span></a></footer>
+</div>
+<script>
+(function(){
+  var KEY = "micv_lang";
+  var qs = new URLSearchParams(location.search).get("lang");
+  var saved = qs || "";
+  try { saved = saved || localStorage.getItem(KEY) || ""; } catch(e){}
+  if(!saved){
+    var n = (navigator.language || "zh").toLowerCase();
+    saved = n.indexOf("zh") === 0 ? "zh" : "en";
+  }
+  set(saved);
+  function set(l){
+    document.documentElement.lang = l === "en" ? "en" : "zh-CN";
+    var bs = document.querySelectorAll(".lg");
+    for(var i = 0; i < bs.length; i++){
+      bs[i].classList.toggle("on", bs[i].getAttribute("data-l") === l);
+    }
+    var els = document.querySelectorAll("#snav [data-e]");
+    for(var j = 0; j < els.length; j++){
+      var a = els[j];
+      a.textContent = l === "en" ? a.getAttribute("data-e") : a.getAttribute("data-z");
+    }
+    try { localStorage.setItem(KEY, l); } catch(e){}
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".lg") : null;
+    if(!b) return;
+    set(b.getAttribute("data-l"));
+  });
+})();
+</script>
+</body>
+</html>

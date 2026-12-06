@@ -1,2 +1,4 @@
-# micvchan.github.io
-MicvChan 的个人站：模组看板、文章、随手记
+# MicvChan mods
+
+Static page listing mods by game, generated from each mod's metadata.
+Maintained by a local script — do not edit `index.html` by hand.
