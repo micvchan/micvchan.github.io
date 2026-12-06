@@ -1,0 +1,2 @@
+在给 RimWorld 1.7 的模组补丁收尾，顺手把站点从 /mods/ 搬到了根目录。
+Wrapping up the 1.7 patches, and moving this site from /mods/ to the root.
