@@ -188,14 +188,22 @@
     window.addEventListener("pointerup", clear, {passive: true});
     window.addEventListener("pointercancel", clear, {passive: true});
     window.addEventListener("blur", clear);
+    var cur = null, box = null, pend = null, raf = 0;
+    function draw(){
+      raf = 0; if(!pend || !cur) return;
+      cur.style.setProperty("--mx", pend[0].toFixed(0) + "px");
+      cur.style.setProperty("--my", pend[1].toFixed(0) + "px");
+    }
     function light(e){
       var a = e.target && e.target.closest ? e.target.closest(".pgrid a") : null;
       if(!a) return;
-      var r = a.getBoundingClientRect();
-      if(!r.width || !r.height) return;
-      a.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
-      a.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+      if(a !== cur || !box){ cur = a; box = a.getBoundingClientRect(); }
+      if(!box.width || !box.height) return;
+      pend = [e.clientX - box.left, e.clientY - box.top];
+      if(!raf) raf = requestAnimationFrame(draw);
     }
+    window.addEventListener("scroll", function(){ box = null; }, {passive: true});
+    window.addEventListener("resize", function(){ box = null; });
     document.addEventListener("pointermove", light, {passive: true});
     document.addEventListener("touchmove", function(e){
       var t = e.touches[0]; if(t) light(t);
