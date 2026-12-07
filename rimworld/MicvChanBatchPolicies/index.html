@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unified Policies · RimWorld Mods</title>
-<meta name="description" content="统一管「人吃什么、动物吃什么」，人类和动物两套完全分开、互不干扰。  人类侧一次套用食物、用药、着装、阅读四项方案，下拉里选「不更改」的项不会被碰；  方案匹配优先用存档内稳定的 id，改名或切换语言后不会静默失效。  每 20 秒检查一次殖民地小人：有头衔的贵族按头衔自动配餐避免掉心情，生病时放开">
+<meta name="description" content="把「人吃什么、动物吃什么」从逐个点改成一套方案统一管，人类和动物分开设置，互不干扰。 人类侧四项方案一起套用：食物方案、用药方案、着装方案、阅读方案。 下拉里选「（不更改）」的项不会被碰； 方案匹配优先用存档内稳定的 id，改名或切语言后不会静默失效。 动物侧接管真正的取食判定。 原版动物的食物方案">
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanBatchPolicies/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanBatchPolicies/">
 <meta property="og:title" content="Unified Policies · RimWorld Mods">
-<meta property="og:description" content="统一管「人吃什么、动物吃什么」，人类和动物两套完全分开、互不干扰。  人类侧一次套用食物、用药、着装、阅读四项方案，下拉里选「不更改」的项不会被碰；  方案匹配优先用存档内稳定的 id，改名或切换语言后不会静默失效。  每 20 秒检查一次殖民地小人：有头衔的贵族按头衔自动配餐避免掉心情，生病时放开">
+<meta property="og:description" content="把「人吃什么、动物吃什么」从逐个点改成一套方案统一管，人类和动物分开设置，互不干扰。 人类侧四项方案一起套用：食物方案、用药方案、着装方案、阅读方案。 下拉里选「（不更改）」的项不会被碰； 方案匹配优先用存档内稳定的 id，改名或切语言后不会静默失效。 动物侧接管真正的取食判定。 原版动物的食物方案">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Unified Policies · RimWorld Mods">
-<meta name="twitter:description" content="统一管「人吃什么、动物吃什么」，人类和动物两套完全分开、互不干扰。  人类侧一次套用食物、用药、着装、阅读四项方案，下拉里选「不更改」的项不会被碰；  方案匹配优先用存档内稳定的 id，改名或切换语言后不会静默失效。  每 20 秒检查一次殖民地小人：有头衔的贵族按头衔自动配餐避免掉心情，生病时放开">
+<meta name="twitter:description" content="把「人吃什么、动物吃什么」从逐个点改成一套方案统一管，人类和动物分开设置，互不干扰。 人类侧四项方案一起套用：食物方案、用药方案、着装方案、阅读方案。 下拉里选「（不更改）」的项不会被碰； 方案匹配优先用存档内稳定的 id，改名或切语言后不会静默失效。 动物侧接管真正的取食判定。 原版动物的食物方案">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <style>
   :root{
@@ -88,7 +88,19 @@
   section{margin-bottom:22px}
   h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .lead{font-size:15.5px;color:#a9bfd2;max-width:70ch;margin:6px 0 0}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:normal;overflow-wrap:anywhere;max-width:70ch}
+  .body p{margin:0 0 12px}
+  .body h3{font-size:14.5px;color:var(--txt);font-weight:700;letter-spacing:.2px;margin:18px 0 8px}
+  .body ul.pts{margin:0 0 12px;padding-left:18px}
+  .body ul.pts li{margin:0 0 6px;list-style:disc}
+  .body a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+  .mq{flex:0 1 260px;min-width:140px;margin-left:auto}
+  .mq input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .2s,background .2s}
+  .mq input::placeholder{color:var(--faint)}
+  .mq input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
   .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
   .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
   .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
@@ -158,6 +170,9 @@
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
+    <form class="mq" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="搜模组：名字、介绍里的词都行" aria-label="搜模组：名字、介绍里的词都行">
+    </form>
   </div>
 
   <div class="cover ph">统</div>
@@ -167,21 +182,7 @@
   <div class="row"><span class="pill p-doing">进行中</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
   <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20%E7%BB%9F%E4%B8%80%E6%96%B9%E6%A1%88&amp;mod=%E7%BB%9F%E4%B8%80%E6%96%B9%E6%A1%88&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
 
-  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">统一管「人吃什么、动物吃什么」，人类和动物两套完全分开、互不干扰。
-
-人类侧一次套用食物、用药、着装、阅读四项方案，下拉里选「不更改」的项不会被碰；
-
-方案匹配优先用存档内稳定的 id，改名或切换语言后不会静默失效。
-
-每 20 秒检查一次殖民地小人：有头衔的贵族按头衔自动配餐避免掉心情，生病时放开等级限制、把吃了有有益 buff 的食物放进方案，每天自动补一剂必要的药。
-
-挑剔类特性（贪吃、贪婪、嫉妒、挑剔、挑食、娇纵、势利等，含其他模组同名特性）不享受这份将就，仍按头衔挑食。</div><div class="kv"><span>最新版本 <b>0.4.6</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-03</b></span><span>分类 <b>方案与照料</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">A single panel for what colonists and animals eat, with the human and animal halves kept completely separate.
-
-On the human side it applies food, drug, apparel and reading policies in one go; anything left on &quot;(no change)&quot; is not touched, and policies are matched by their stable in-save id, so renaming or switching language no longer silently breaks the link.
-
-Every 20 seconds it checks colony pawns: titled nobles get a food policy built to their title so they stop losing mood, someone who falls ill has the tier limit lifted so buff-granting food is included, and the daily necessary drug is topped up automatically.
-
-Picky traits (Gourmand, Greedy, Jealous, Picky, Faddy, Spoiled, Snob and same-named traits from other mods) are exempt and keep eating by title.</div><div class="kv"><span>Latest <b>0.4.6</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-03</b></span><span>Category <b>Policies &amp; care</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
+  <div id="lgbody"><div data-lg="zh"><p class="lead">统一管「人吃什么、动物吃什么」：人类侧把食物、用药、着装、阅读四套方案一次套全。贵族按头衔自动配餐、生病时优先吃有益 buff 的食物、每天自动补一剂必要的药，规则不会覆盖你手设的方案。</p><h2>详细介绍</h2><div class="body"><h3>它做什么</h3><p>把「人吃什么、动物吃什么」从逐个点改成一套方案统一管，人类和动物分开设置，互不干扰。</p><p>人类侧四项方案一起套用：食物方案、用药方案、着装方案、阅读方案。下拉里选「（不更改）」的项不会被碰；方案匹配优先用存档内稳定的 id，改名或切语言后不会静默失效。</p><p>动物侧接管真正的取食判定。原版动物的食物方案只是挂个名字、不参与觅食，这里直接管到嘴里：</p><ul class="pts"><li>允许类别可勾选：生肉与尸体、干草、动物饲料、植物果实树菌、未受精蛋与奶、熟食、加工食品</li><li>默认拦熟食，动物不会进餐厅和冷库跟人抢做好的饭</li><li>默认拦受精卵、腐坏、有毒、药物、稀有食材（龙肉这类，关键词可自己改）</li><li>取食优先级：生肉 &gt; 饲料 &gt; 干草 &gt; 蛋奶 &gt; 熟食</li><li>检测到肉食、草食、蛋食动物时，一键把它的必需类别强制勾上；饿到 30% 以下自动放开限制</li></ul><h3>自动照顾</h3><p>每 20 秒检查一次，只作用于殖民地小人。</p><ul class="pts"><li>贵族按头衔的食物要求自动生成并套用食物方案，免得掉心情</li><li>贵族生病时放开等级限制，把对身体好的 buff 食物也放进方案；但贪吃、贪婪、嫉妒、挑剔、挑食、娇纵、自视甚高、势利这类特性不将就，仍按头衔挑食</li><li>生病或受伤自动换成「吃了会加有益 buff」的食物，按 ingestible 的 outcomeDoers 判断 hediff 是否负面，不写死 buff 名字，换模组加新 buff 也能吃到；没有 buff 食物就吃熟食或包装食品</li><li>每天补剂：自动纳入相对安全又加益处的药，以及不吃就会出事的必需药（抗疟、路西法合金这类），也可以手动额外指定</li><li>默认只改「默认方案」和本模组生成的方案，你手设过的小人不会被冲掉；饿到 30% 以下临时退回默认方案，吃饱后自动恢复</li></ul><h3>怎么用</h3><p>选项 → 模组设置 → 统一方案。人类侧是四项下拉、作用范围、自动套用和「立即应用到现有对象」；动物侧是启用开关、允许类别、安全阀和「检查现有动物」。</p><p>自动生成的方案统一叫「统一方案·贵族(头衔)」「统一方案·康复(…)」「统一方案·每日用药」，英文环境是 Unified Policies - Noble / Recovery / Daily Drugs，一眼能看出是本模组建的，不带作者名字。</p><h3>注意</h3><p>设置页整页和方案名都走 Keyed 翻译，游戏是英文就全英文。识别不靠名字，靠存档里记下的方案 id，切语言、改名字、换译名都照样认得出来。停用即恢复原状，不改存档结构。需要 Harmony。</p></div><div class="kv"><span>最新版本 <b>0.4.6</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-03</b></span><span>分类 <b>方案与照料</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><p class="lead">One panel for what colonists and animals eat. Applies food, drug, apparel and reading policies in one go, auto-builds title-appropriate food policies for nobles, switches to buff-granting food when someone is sick, and keeps daily medication topped up. Your manual overrides are left alone.</p><h2>Details</h2><div class="body"><h3>What it does</h3><p>Turns &quot;what people eat / what animals eat&quot; from per-pawn clicking into one policy set, with humans and animals configured separately.</p><p>On the human side four policies are applied together: food, drug, apparel and reading. Anything left on &quot;(no change)&quot; is untouched, and matching uses the stable id stored in the save, so renaming or switching language never silently breaks it.</p><p>On the animal side the mod takes over the actual foraging check — vanilla animal food policies are just a label and never affect eating:</p><ul class="pts"><li>Selectable categories: raw meat and corpses, hay, kibble, plants / fruit / trees / fungi, unfertilised eggs and milk, prepared meals, processed food</li><li>Prepared meals blocked by default, so animals stop raiding the dining room and freezer</li><li>Fertilised eggs, rot, toxics, drugs and rare ingredients (dragon meat and friends, keywords editable) blocked by default</li><li>Feeding priority: raw meat &gt; kibble &gt; hay &gt; eggs and milk &gt; cooked food</li><li>Detect carnivore / herbivore / egg-eater diets and force the required categories on; drop all limits below 30% hunger</li></ul><h3>Auto care</h3><p>Checks every 20 seconds, colony pawns only.</p><ul class="pts"><li>Nobles get a food policy generated from their title requirements, so mood does not drop</li><li>When a noble is sick the tier limit opens up and buff foods are added; Gourmand, Greedy, Jealous, Picky, Faddy, Spoiled, Entitled and Snob traits still refuse to compromise</li><li>Sick or injured pawns switch to food that grants a beneficial hediff, judged from ingestible outcomeDoers rather than hardcoded buff names, so new modded buffs work; without buff food they eat cooked or packaged food</li><li>Daily drugs: safe buff drugs and mandatory ones (malaria block, luciferium and similar) are added automatically, and you can add your own</li><li>Only the default policy and mod-generated policies are touched, so hand-set pawns are left alone; below 30% hunger pawns fall back to the default policy and recover when fed</li></ul><h3>How to use</h3><p>Options → Mod settings → Unified Policies. Human side: four dropdowns, scope, auto-apply and &quot;apply to existing pawns now&quot;. Animal side: enable switch, allowed categories, safety valve and &quot;check existing animals&quot;.</p><p>Generated policies are named &quot;Unified Policies - Noble (title)&quot;, &quot;Recovery (…)&quot; and &quot;Daily Drugs&quot;, so they are recognisable at a glance and carry no author name.</p><h3>Notes</h3><p>The whole settings page and policy names are Keyed translations, so an English game stays English. Recognition relies on policy ids stored per save, not names. Disabling restores the previous state and does not change save structure. Requires Harmony.</p></div><div class="kv"><span>Latest <b>0.4.6</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-03</b></span><span>Category <b>Policies &amp; care</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">
@@ -198,7 +199,7 @@ Picky traits (Gourmand, Greedy, Jealous, Picky, Faddy, Spoiled, Snob and same-na
 </div>
 
 <script>
-const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制", "mq": "搜模组：名字、介绍里的词都行"}, "en": {"talk": "Comments", "ok": "Copied", "mq": "Search mods — by name or any word in the description"}};
 const GL = {zh:"zh-CN", en:"en"};
 let lg = new URLSearchParams(location.search).get("lang")
       || (localStorage.getItem("micv_lang"))
@@ -220,6 +221,8 @@ function applyLang(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
   snavApply();
   document.getElementById("talkh").textContent = TT[lg].talk;
+  var qi = document.querySelector(".mq input");
+  if(qi){ qi.placeholder = TT[lg].mq; qi.setAttribute("aria-label", TT[lg].mq); }
   try { localStorage.setItem("micv_lang", lg); } catch(e){}
   const gl = GL[lg] || "en";
   if(gl !== giscusLang){

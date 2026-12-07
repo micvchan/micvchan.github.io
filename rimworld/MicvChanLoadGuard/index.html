@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Load Guard · RimWorld Mods</title>
-<meta name="description" content="修一个只在 1.7 出现的「载入地图时出错」弹窗。  Waylith 的 FlushPendingStart 会把 Root_Play.Start 跑两次，两次都往长事件队列排同一个载入回调；  第一次正常载入并清空了参数，七八秒后第二次轮到时参数已空，于是抛空引用、被错误处理器接住弹窗。  本模组">
+<meta name="description" content="1.7（Waylith 分支）会弹出「载入地图时出错」。 原因是 `UnityWorld.FlushPendingStart()` 把 `Root_Play.Start` 执行了两次，每次都往长事件队列排一个「载入存档」回调，两次排的是同一个动作。 第一次载入正常完成并清空了 `Find.GameI">
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanLoadGuard/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanLoadGuard/">
 <meta property="og:title" content="Load Guard · RimWorld Mods">
-<meta property="og:description" content="修一个只在 1.7 出现的「载入地图时出错」弹窗。  Waylith 的 FlushPendingStart 会把 Root_Play.Start 跑两次，两次都往长事件队列排同一个载入回调；  第一次正常载入并清空了参数，七八秒后第二次轮到时参数已空，于是抛空引用、被错误处理器接住弹窗。  本模组">
+<meta property="og:description" content="1.7（Waylith 分支）会弹出「载入地图时出错」。 原因是 `UnityWorld.FlushPendingStart()` 把 `Root_Play.Start` 执行了两次，每次都往长事件队列排一个「载入存档」回调，两次排的是同一个动作。 第一次载入正常完成并清空了 `Find.GameI">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Load Guard · RimWorld Mods">
-<meta name="twitter:description" content="修一个只在 1.7 出现的「载入地图时出错」弹窗。  Waylith 的 FlushPendingStart 会把 Root_Play.Start 跑两次，两次都往长事件队列排同一个载入回调；  第一次正常载入并清空了参数，七八秒后第二次轮到时参数已空，于是抛空引用、被错误处理器接住弹窗。  本模组">
+<meta name="twitter:description" content="1.7（Waylith 分支）会弹出「载入地图时出错」。 原因是 `UnityWorld.FlushPendingStart()` 把 `Root_Play.Start` 执行了两次，每次都往长事件队列排一个「载入存档」回调，两次排的是同一个动作。 第一次载入正常完成并清空了 `Find.GameI">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <style>
   :root{
@@ -88,7 +88,19 @@
   section{margin-bottom:22px}
   h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .lead{font-size:15.5px;color:#a9bfd2;max-width:70ch;margin:6px 0 0}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:normal;overflow-wrap:anywhere;max-width:70ch}
+  .body p{margin:0 0 12px}
+  .body h3{font-size:14.5px;color:var(--txt);font-weight:700;letter-spacing:.2px;margin:18px 0 8px}
+  .body ul.pts{margin:0 0 12px;padding-left:18px}
+  .body ul.pts li{margin:0 0 6px;list-style:disc}
+  .body a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+  .mq{flex:0 1 260px;min-width:140px;margin-left:auto}
+  .mq input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .2s,background .2s}
+  .mq input::placeholder{color:var(--faint)}
+  .mq input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
   .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
   .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
   .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
@@ -158,6 +170,9 @@
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
+    <form class="mq" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="搜模组：名字、介绍里的词都行" aria-label="搜模组：名字、介绍里的词都行">
+    </form>
   </div>
 
   <div class="cover ph">载</div>
@@ -167,25 +182,7 @@
   <div class="row"><span class="pill p-done">完成</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
   <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20%E8%BD%BD%E5%85%A5%E5%AE%88%E5%8D%AB&amp;mod=%E8%BD%BD%E5%85%A5%E5%AE%88%E5%8D%AB&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
 
-  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">修一个只在 1.7 出现的「载入地图时出错」弹窗。
-
-Waylith 的 FlushPendingStart 会把 Root_Play.Start 跑两次，两次都往长事件队列排同一个载入回调；
-
-第一次正常载入并清空了参数，七八秒后第二次轮到时参数已空，于是抛空引用、被错误处理器接住弹窗。
-
-本模组只加一个前置判断：参数为空或已失效就直接跳过那次回调。
-
-不拦正常载入、不改存档、不动玩法，弹窗出现时地图其实已经能正常玩了。
-
-停用即恢复原版。</div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>崩溃修复</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">Fixes an &quot;error while loading map&quot; dialog that only appears on 1.7.
-
-Waylith&#x27;s FlushPendingStart runs Root_Play.Start twice, and both runs queue the same load callback on the long event queue; the first loads normally and clears the arguments, so seven or eight seconds later the second callback fires with nothing and throws, which the error handler turns into a dialog.
-
-This mod adds a single guard: if the load arguments are empty or stale, that callback is skipped.
-
-Normal loads are untouched, saves are untouched, gameplay is untouched — by the time the dialog appears the map is already playable.
-
-Disable to restore vanilla.</div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Crash fixes</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
+  <div id="lgbody"><div data-lg="zh"><p class="lead">修 1.7 那个「载入地图时出错」弹窗：Root_Play.Start 被跑两次，第二次回调拿到空参数就抛异常。这里只加一个前置判断，参数为空就跳过，不拦正常载入、不动存档。</p><h2>详细介绍</h2><div class="body"><h3>它解决什么</h3><p>1.7（Waylith 分支）会弹出「载入地图时出错」。原因是 `UnityWorld.FlushPendingStart()` 把 `Root_Play.Start` 执行了两次，每次都往长事件队列排一个「载入存档」回调，两次排的是同一个动作。第一次载入正常完成并清空了 `Find.GameInitData`，七八秒后第二次回调轮到时参数已经空了，抛 NullReferenceException 被错误处理器接住弹窗。</p><p>存档本身没有问题——弹窗出现时地图其实已经能正常玩。</p><h3>怎么用</h3><p>只加一个前置判断：载入参数为空或已失效时，让那次回调直接跳过。不拦正常载入，装上即生效。</p><h3>注意</h3><p>不改存档、不动任何玩法逻辑，停用即恢复原版行为（弹窗会回来）。排查时可设环境变量 `MICVCHAN_LOADGUARD_TRACE=1`，每次判定会写进 `E:\RimWorld\_State\loadguard.log`，默认不写日志。需要 Harmony。</p></div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>崩溃修复</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><p class="lead">Silences the 1.7 &#x27;error while loading map&#x27; dialog: Root_Play.Start runs twice and the second callback fires with empty arguments. A single guard skips that callback — normal loads and saves are untouched.</p><h2>Details</h2><div class="body"><h3>What it fixes</h3><p>On 1.7 (Waylith) loading a map raises &quot;error while loading map&quot;. `UnityWorld.FlushPendingStart()` runs `Root_Play.Start` twice and each pass queues the same load-save callback. The first load completes and clears `Find.GameInitData`; seven or eight seconds later the second callback runs with null arguments and the NullReferenceException is caught by the error handler and shown as a dialog.</p><p>The save itself is fine — by the time the dialog appears the map is already playable.</p><h3>How to use</h3><p>One guard: when the load arguments are null or stale, that callback is simply skipped. Normal loads are untouched. Install and play.</p><h3>Notes</h3><p>No save edits, no gameplay logic touched; disable the mod and the dialog returns. For troubleshooting set `MICVCHAN_LOADGUARD_TRACE=1` to log every decision to `E:\RimWorld\_State\loadguard.log` — nothing is written by default. Requires Harmony.</p></div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Crash fixes</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">
@@ -197,12 +194,12 @@ Disable to restore vanilla.</div><div class="kv"><span>Latest <b>0.1.0</b></span
       data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
   </div>
 
-  <div class="nav"><a href="https://micvchan.github.io/rimworld/MicvChanDebugFixStaticCtor/">← 上一个</a><a href="https://micvchan.github.io/rimworld/MicvChanLoadout/">下一个 →</a></div>
+  <div class="nav"><a href="https://micvchan.github.io/rimworld/MicvChanFrameProbe/">← 上一个</a><a href="https://micvchan.github.io/rimworld/MicvChanLoadout/">下一个 →</a></div>
   <footer>RimWorld · 作者 MicVChan · 本页由脚本从模组元数据生成</footer>
 </div>
 
 <script>
-const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制", "mq": "搜模组：名字、介绍里的词都行"}, "en": {"talk": "Comments", "ok": "Copied", "mq": "Search mods — by name or any word in the description"}};
 const GL = {zh:"zh-CN", en:"en"};
 let lg = new URLSearchParams(location.search).get("lang")
       || (localStorage.getItem("micv_lang"))
@@ -224,6 +221,8 @@ function applyLang(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
   snavApply();
   document.getElementById("talkh").textContent = TT[lg].talk;
+  var qi = document.querySelector(".mq input");
+  if(qi){ qi.placeholder = TT[lg].mq; qi.setAttribute("aria-label", TT[lg].mq); }
   try { localStorage.setItem("micv_lang", lg); } catch(e){}
   const gl = GL[lg] || "en";
   if(gl !== giscusLang){

@@ -138,6 +138,23 @@
     .pgrid a:hover{translate:0 0;animation:none}
     .pgrid a:hover img{scale:1;filter:none}
   }
+  /* —— 页内搜索与筛选：随手记、相册共用 —— */
+  .ftools{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin:20px 0 4px}
+  .fsearch{flex:1 1 220px;min-width:150px}
+  .fsearch input{width:100%;padding:9px 13px;border-radius:11px;border:1px solid var(--line);
+    background:rgba(255,255,255,.045);color:var(--txt);font:inherit;font-size:14px;outline:none;
+    transition:border-color .2s,background .2s}
+  .fsearch input::placeholder{color:var(--faint)}
+  .fsearch input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.075)}
+  .fchips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;
+    color:var(--dim);font:inherit;font-size:13px;cursor:pointer;
+    transition:background .18s,border-color .18s,color .2s,translate .4s var(--jelly),scale .4s var(--jelly)}
+  .chip:hover{color:var(--txt);border-color:#33506b;translate:0 -1px}
+  .chip:active{translate:0 1px;scale:1.04 .93;transition:translate .12s var(--sink),scale .12s var(--sink)}
+  .chip.on{background:rgba(77,163,255,.16);border-color:rgba(77,163,255,.4);color:var(--txt)}
+  .fcount{font-size:12.5px;color:var(--faint);margin:8px 0 16px}
+  .fempty{font-size:14px;color:var(--dim);margin:0}
   @view-transition{navigation:auto}
 </style>
 </head>
@@ -147,7 +164,7 @@
 <div class="wrap">
 <h1><span class="z">随手记</span><span class="e">Notes</span></h1>
 <p class="z">想起一句就写一句，不攒。</p><p class="e">Short thoughts, written as they come.</p>
-<ul class="notes"><li><time>2026-12-07</time><p><span class="z">站点从 /mods/ 搬到根目录，只留中文和英文，俄日韩全删了。</span><span class="e">Moved the site from /mods/ to the root, and cut it down to Chinese and English.</span></p></li><li><time>2026-12-07</time><p><span class="z">文章页那个进度环滑到底老差一小截，是评论框加载完把页面撑高了，改成到底就收口。</span><span class="e">The reading ring kept a small gap at the bottom — the comment box grows the page after load. Now it closes on reaching the end.</span></p></li><li><time>2026-12-07</time><p><span class="z">卡片开始跟着手指歪，最多五度。歪太狠会晕，先这么放着。</span><span class="e">Cards now tilt toward the pointer, five degrees at most. More than that feels seasick.</span></p></li></ul>
+<div class="ftools"><div class="fsearch"><input type="search" id="fq" autocomplete="off"></div><div class="fchips" id="fyears"></div></div><p class="fcount" id="fcount"></p><ul class="notes" data-fbox><li data-y="2026" data-f="2026-12-07 站点从 /mods/ 搬到根目录，只留中文和英文，俄日韩全删了。 moved the site from /mods/ to the root, and cut it down to chinese and english."><time>2026-12-07</time><p><span class="z">站点从 /mods/ 搬到根目录，只留中文和英文，俄日韩全删了。</span><span class="e">Moved the site from /mods/ to the root, and cut it down to Chinese and English.</span></p></li><li data-y="2026" data-f="2026-12-07 文章页那个进度环滑到底老差一小截，是评论框加载完把页面撑高了，改成到底就收口。 the reading ring kept a small gap at the bottom — the comment box grows the page after load. now it closes on reaching the end."><time>2026-12-07</time><p><span class="z">文章页那个进度环滑到底老差一小截，是评论框加载完把页面撑高了，改成到底就收口。</span><span class="e">The reading ring kept a small gap at the bottom — the comment box grows the page after load. Now it closes on reaching the end.</span></p></li><li data-y="2026" data-f="2026-12-07 卡片开始跟着手指歪，最多五度。歪太狠会晕，先这么放着。 cards now tilt toward the pointer, five degrees at most. more than that feels seasick."><time>2026-12-07</time><p><span class="z">卡片开始跟着手指歪，最多五度。歪太狠会晕，先这么放着。</span><span class="e">Cards now tilt toward the pointer, five degrees at most. More than that feels seasick.</span></p></li></ul><p class="fempty" id="fempty" style="display:none"></p>
 <footer>MicVChan · <a href="/"><span class="z">看板</span><span class="e">Home</span></a> /
   <a href="/posts/"><span class="z">文章</span><span class="e">Writing</span></a> /
   <a href="/photos/"><span class="z">相册</span><span class="e">Photos</span></a> /
@@ -177,6 +194,7 @@
       a.textContent = l === "en" ? a.getAttribute("data-e") : a.getAttribute("data-z");
     }
     try { localStorage.setItem(KEY, l); } catch(e){}
+    document.dispatchEvent(new Event("micv-lang"));
   }
   document.addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".lg") : null;
@@ -230,6 +248,69 @@
     document.addEventListener("touchmove", function(e){
       var t = e.touches[0]; if(t) light(t);
     }, {passive: true});
+  })();
+  /* 页内搜索与年份筛选：随手记、相册共用一套 data-f / data-y 接口 */
+  (function(){
+    var q = document.getElementById("fq"), chips = document.getElementById("fyears");
+    var box = document.querySelector("[data-fbox]");
+    if(!q || !box) return;
+    var items = box.querySelectorAll("[data-f]");
+    var year = "";
+    var TXT = {
+      zh: {all:"全部", ph:"搜内容里的词", hit:"项", none:"没有匹配的，换个词或按全部。"},
+      en: {all:"All", ph:"Search text", hit:"items", none:"Nothing matched — try another word or reset."}
+    };
+    function L(){
+      var h = (document.documentElement.lang || "zh").toLowerCase();
+      return h.indexOf("en") === 0 ? "en" : "zh";
+    }
+    function buildChips(){
+      if(!chips) return;
+      var ys = [], i;
+      for(i = 0; i < items.length; i++){
+        var y = items[i].getAttribute("data-y");
+        if(y && ys.indexOf(y) < 0) ys.push(y);
+      }
+      ys.sort().reverse();
+      var t = TXT[L()];
+      var html = '<button class="chip' + (year ? "" : " on") + '" data-y="">' + t.all + "</button>";
+      for(i = 0; i < ys.length; i++){
+        html += '<button class="chip' + (year === ys[i] ? " on" : "") + '" data-y="' + ys[i] + '">' + ys[i] + "</button>";
+      }
+      chips.innerHTML = html;
+    }
+    function apply(){
+      var k = q.value.trim().toLowerCase(), shown = 0, i;
+      for(i = 0; i < items.length; i++){
+        var el = items[i];
+        var okY = !year || el.getAttribute("data-y") === year;
+        var okQ = !k || (el.getAttribute("data-f") || "").indexOf(k) >= 0;
+        var on = okY && okQ;
+        el.style.display = on ? "" : "none";
+        if(on) shown++;
+      }
+      var t = TXT[L()], cnt = document.getElementById("fcount");
+      if(cnt) cnt.textContent = shown === items.length
+        ? items.length + " " + t.hit
+        : shown + " / " + items.length + " " + t.hit;
+      var em = document.getElementById("fempty");
+      if(em){
+        em.textContent = shown ? "" : t.none;
+        em.style.display = shown ? "none" : "";
+      }
+      q.placeholder = t.ph;
+    }
+    q.addEventListener("input", apply);
+    if(chips) chips.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest(".chip") : null;
+      if(!b) return;
+      year = b.getAttribute("data-y") || "";
+      buildChips(); apply();
+    });
+    document.addEventListener("micv-lang", function(){ buildChips(); apply(); });
+    var qp = new URLSearchParams(location.search).get("q");
+    if(qp) q.value = qp;
+    buildChips(); apply();
   })();
   /* 相册：点开看大图 */
   var grid = document.querySelector(".pgrid"), pv = document.getElementById("pv");

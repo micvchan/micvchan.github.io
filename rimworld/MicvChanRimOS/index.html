@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RimOS · RimWorld Mods</title>
-<meta name="description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<meta name="description" content="一层手机式的全屏桌面，盖在原版界面上，按键盘上排的减号随时开关，热键可在模组设置里改。 打开时原版界面不动、不被替换，关掉就回到原样，不留遮罩也不拦输入。 圆角只走两档比例：短边不到 120 的取 30%，其余取 25%，上下限 6 到 48 像素，按钮、面板、进度条、图标共用这一套 图标统一浅灰底">
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanRimOS/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanRimOS/">
 <meta property="og:title" content="RimOS · RimWorld Mods">
-<meta property="og:description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<meta property="og:description" content="一层手机式的全屏桌面，盖在原版界面上，按键盘上排的减号随时开关，热键可在模组设置里改。 打开时原版界面不动、不被替换，关掉就回到原样，不留遮罩也不拦输入。 圆角只走两档比例：短边不到 120 的取 30%，其余取 25%，上下限 6 到 48 像素，按钮、面板、进度条、图标共用这一套 图标统一浅灰底">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RimOS · RimWorld Mods">
-<meta name="twitter:description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<meta name="twitter:description" content="一层手机式的全屏桌面，盖在原版界面上，按键盘上排的减号随时开关，热键可在模组设置里改。 打开时原版界面不动、不被替换，关掉就回到原样，不留遮罩也不拦输入。 圆角只走两档比例：短边不到 120 的取 30%，其余取 25%，上下限 6 到 48 像素，按钮、面板、进度条、图标共用这一套 图标统一浅灰底">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <style>
   :root{
@@ -88,7 +88,19 @@
   section{margin-bottom:22px}
   h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .lead{font-size:15.5px;color:#a9bfd2;max-width:70ch;margin:6px 0 0}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:normal;overflow-wrap:anywhere;max-width:70ch}
+  .body p{margin:0 0 12px}
+  .body h3{font-size:14.5px;color:var(--txt);font-weight:700;letter-spacing:.2px;margin:18px 0 8px}
+  .body ul.pts{margin:0 0 12px;padding-left:18px}
+  .body ul.pts li{margin:0 0 6px;list-style:disc}
+  .body a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+  .mq{flex:0 1 260px;min-width:140px;margin-left:auto}
+  .mq input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .2s,background .2s}
+  .mq input::placeholder{color:var(--faint)}
+  .mq input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
   .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
   .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
   .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
@@ -158,6 +170,9 @@
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
+    <form class="mq" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="搜模组：名字、介绍里的词都行" aria-label="搜模组：名字、介绍里的词都行">
+    </form>
   </div>
 
   <div class="cover ph">R</div>
@@ -167,21 +182,7 @@
   <div class="row"><span class="pill p-doing">进行中</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
   <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20RimOS%20%E6%A1%8C%E9%9D%A2&amp;mod=RimOS%20%E6%A1%8C%E9%9D%A2&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
 
-  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。
-
-按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。
-
-现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / 作者 / 版本 / 来源 / 目录，只读不改 ModsConfig）、日志（从 Player.log 挑出行首 ERROR 的最后 300 行，可刷新重读）、关于。
-
-后续接模组启停与拖拽排序、以及接入其他模组的管理面板。</div><div class="kv"><span>最新版本 <b>0.4.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-07</b></span><span>分类 <b>界面</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div><h2>更新改动了什么</h2><div class="chg"><b>0.4.0 — unreleased</b><li>· **Frozen frosted glass** (`Frost.cs`). When the shell opens, one frame of the game world is</li><li>· Capture has to happen after `WaitForEndOfFrame`; reading the screen inside `OnGUI` is refused.</li></div></div><div data-lg="en"><h2>About</h2><div class="body">A phone-style full-screen shell layered over the vanilla UI, visually modelled on ColorOS 17: frosted glass cards, rounded icons, a bottom capsule dock.
-
-Toggle it with F8 or the small capsule in the bottom-right corner.
-
-It opens as a full-screen window while the vanilla interface stays untouched underneath — no scrim, no input capture once closed.
-
-Three apps ship today: mod management (lists every installed mod, searchable, showing packageId, author, version, source and folder, read-only and never editing ModsConfig), log (pulls the last 300 lines starting with ERROR from Player.log, refreshable), and about.
-
-Enable/disable plus drag reordering, and plugging other mods&#x27; panels in, come next.</div><div class="kv"><span>Latest <b>0.4.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-07</b></span><span>Category <b>Interface</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div><h2>What&#x27;s changed</h2><div class="chg"><b>0.4.0 — unreleased</b><li>· **Frozen frosted glass** (`Frost.cs`). When the shell opens, one frame of the game world is</li><li>· Capture has to happen after `WaitForEndOfFrame`; reading the screen inside `OnGUI` is refused.</li></div></div></div>
+  <div id="lgbody"><div data-lg="zh"><p class="lead">一层手机式的全屏桌面，盖在原版界面上，按 F8 或点右下角胶囊开关。里面已有模组管理、日志（挑出 Player.log 的 ERROR 行）和关于三块，原版界面不动、不被替换。</p><h2>详细介绍</h2><div class="body"><h3>它做什么</h3><p>一层手机式的全屏桌面，盖在原版界面上，按键盘上排的减号随时开关，热键可在模组设置里改。打开时原版界面不动、不被替换，关掉就回到原样，不留遮罩也不拦输入。</p><h3>视觉与动效</h3><ul class="pts"><li>圆角只走两档比例：短边不到 120 的取 30%，其余取 25%，上下限 6 到 48 像素，按钮、面板、进度条、图标共用这一套</li><li>图标统一浅灰底，上面是现画的功能符号，不用汉字也不用字库里的符号，1.7 字库缺这些字形，画出来是方块；第三方 App 给一个字，壳按深色字画在同一块浅灰底上</li><li>磨砂玻璃：开壳那一刻抓一张游戏画面，缩到 1/8 再放大当静态壁纸，面板半透明，模糊从底下透上来；抓不到或关掉了就退回纯色</li><li>动效统一 200 毫秒两段式，前 100 毫秒桌面退、背景压暗，后 100 毫秒面板放大出现，中间重叠 10%，时长和分拍是照 ColorOS 17 录屏逐帧量的</li></ul><h3>带的应用</h3><ul class="pts"><li>指挥中心：照 Radius Colonist Bar 的版式，左边导航，右边日期与殖民者、已征召、待治疗、平均心情、总财富，下面是「需要处理」名单，点一下选中并跳到人；五个页是总览、医疗、军械、装备、编队</li><li>模组管理：列出全部已装模组，可搜索、看详情，只读不改 ModsConfig</li><li>日志：从 Player.log 挑出行首 ERROR 的最后 300 行，点刷新重读</li><li>关于：版本与本模组说明</li><li>装载台：装了「装载台 Loadout」才出现，没装就画一个「未接入」的灰图标，不静默消失</li></ul><h3>怎么用</h3><p>别的模组也能往这里加 App，接口是 v1，实验性的：在自己模组里写一个 public static 类，类名以 RimOSApp 结尾，提供 `static string[] Meta()` 和 `static void Draw(Rect)`，壳启动时扫全部已加载程序集；也可以引用 RimOS.dll 调 `RimOS.Apps.AppApi.Register`。契约只加不改，老 App 不会因为壳更新挂掉。文档与示例在 `docs\app-api.zh-CN.md` 与 `Samples\`。</p><h3>注意</h3><p>排查用设环境变量 `RIMOS_TRACE=1` 会把开关与打开记录写进 `E:\RimWorld\_State\rimos_trace.log`，默认不写任何文件也不出网。自定义编队只存本机 `Config\RimOS_squads.txt`，不写存档、不上传。需要 Harmony。</p></div><div class="kv"><span>最新版本 <b>0.4.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-07</b></span><span>分类 <b>界面</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div><h2>更新改动了什么</h2><div class="chg"><b>0.4.0 — unreleased</b><li>· **Frozen frosted glass** (`Frost.cs`). When the shell opens, one frame of the game world is</li><li>· Capture has to happen after `WaitForEndOfFrame`; reading the screen inside `OnGUI` is refused.</li></div></div><div data-lg="en"><p class="lead">A phone-style full-screen shell layered over the vanilla UI, toggled with F8. Ships with a mod list, an error-only log view and an about screen; the vanilla interface stays untouched underneath.</p><h2>Details</h2><div class="body"><h3>What it does</h3><p>A phone-style full-screen desktop layered over the vanilla UI. The minus key (top row) opens and closes it, and the hotkey is rebindable in mod settings. While open the vanilla interface stays as it is — not replaced; closing returns everything to normal with no overlay left behind and no input captured.</p><h3>Look and motion</h3><ul class="pts"><li>Corner radii come in two steps only: 30% of the short side below 120, 25% otherwise, clamped to 6–48 px, shared by buttons, panels, progress bars and icons</li><li>Icons sit on a light grey tile with freshly drawn function glyphs — no Han characters and no font symbols, because 1.7 is missing those glyphs and they render as boxes; third-party apps pass one character and the shell draws it dark on the same tile</li><li>Frosted glass: at shell-open the game frame is captured, scaled to 1/8 and back up as a static wallpaper; panels are translucent so the blur shows through, falling back to solid colours if capture is unavailable</li><li>All motion is 200 ms in two beats: the desktop recedes and the backdrop darkens for 100 ms, the panel scales in for the next 100 ms, 10% overlap — the timing measured frame by frame from ColorOS 17 recordings</li></ul><h3>Apps included</h3><ul class="pts"><li>Command centre: Radius Colonist Bar layout, navigation on the left, date plus colonists / drafted / awaiting treatment / average mood / total wealth on the right, then a &quot;needs attention&quot; list that selects and jumps to the pawn; five pages: overview, medical, weapons, gear, squads</li><li>Mod management: lists every installed mod with search and details, read-only, never touches ModsConfig</li><li>Log: the last 300 lines where Player.log starts with ERROR, with a refresh button</li><li>About: version and this mod&#x27;s own description</li><li>Loadout: appears only when the Loadout mod is installed; otherwise a grey &quot;not connected&quot; icon is drawn instead of vanishing silently</li></ul><h3>How to use</h3><p>Other mods can add apps; the API is v1 and experimental. Write a public static class whose name ends in RimOSApp with `static string[] Meta()` and `static void Draw(Rect)` — the shell scans all loaded assemblies at boot — or reference RimOS.dll and call `RimOS.Apps.AppApi.Register`. The contract only grows, so old apps never break when the shell updates. Docs and samples live in `docs\app-api.zh-CN.md` and `Samples\`.</p><h3>Notes</h3><p>Set `RIMOS_TRACE=1` to log open/close events to `E:\RimWorld\_State\rimos_trace.log`; nothing is written and nothing goes online by default. Custom squads stay local in `Config\RimOS_squads.txt` — no save edits, no upload. Requires Harmony.</p></div><div class="kv"><span>Latest <b>0.4.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-07</b></span><span>Category <b>Interface</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div><h2>What&#x27;s changed</h2><div class="chg"><b>0.4.0 — unreleased</b><li>· **Frozen frosted glass** (`Frost.cs`). When the shell opens, one frame of the game world is</li><li>· Capture has to happen after `WaitForEndOfFrame`; reading the screen inside `OnGUI` is refused.</li></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">
@@ -198,7 +199,7 @@ Enable/disable plus drag reordering, and plugging other mods&#x27; panels in, co
 </div>
 
 <script>
-const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制", "mq": "搜模组：名字、介绍里的词都行"}, "en": {"talk": "Comments", "ok": "Copied", "mq": "Search mods — by name or any word in the description"}};
 const GL = {zh:"zh-CN", en:"en"};
 let lg = new URLSearchParams(location.search).get("lang")
       || (localStorage.getItem("micv_lang"))
@@ -220,6 +221,8 @@ function applyLang(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
   snavApply();
   document.getElementById("talkh").textContent = TT[lg].talk;
+  var qi = document.querySelector(".mq input");
+  if(qi){ qi.placeholder = TT[lg].mq; qi.setAttribute("aria-label", TT[lg].mq); }
   try { localStorage.setItem("micv_lang", lg); } catch(e){}
   const gl = GL[lg] || "en";
   if(gl !== giscusLang){

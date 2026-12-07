@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>邊緣商路 · RimWorld Mods</title>
-<meta name="description" content="商隊到了，先跟他聊兩句再開箱。  · 每個商人是個人：名字、脾氣、估價習慣、偏好、口頭禪，同一個人下次來還記得你。  預設人味、可以整組關掉。  · 價格能談：社交差、派系認知都會影響成功率，談成了 12 小時內買價降賣價升，談崩了就是這個價，同一個人 24 小時只談一次。  · 世界在記賬：議價、">
+<title>Rim Trade Route · RimWorld Mods</title>
+<meta name="description" content="商队到了，先跟他聊两句再开箱。 每个商人是个人：名字、脾气、估价的习惯、偏好、口头禅，同一个人下次来还记得你； 默认有人味，可以整组关掉 价格能谈：社交差、派系认知都会影响成功率，谈成了 12 小时内买价降、卖价升，谈崩了就是这个价，同一个人 24 小时只谈一次 世界在记账：议价、订单、长约、眼线、">
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanRimTradeRoute/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanRimTradeRoute/">
-<meta property="og:title" content="邊緣商路 · RimWorld Mods">
-<meta property="og:description" content="商隊到了，先跟他聊兩句再開箱。  · 每個商人是個人：名字、脾氣、估價習慣、偏好、口頭禪，同一個人下次來還記得你。  預設人味、可以整組關掉。  · 價格能談：社交差、派系認知都會影響成功率，談成了 12 小時內買價降賣價升，談崩了就是這個價，同一個人 24 小時只談一次。  · 世界在記賬：議價、">
+<meta property="og:title" content="Rim Trade Route · RimWorld Mods">
+<meta property="og:description" content="商队到了，先跟他聊两句再开箱。 每个商人是个人：名字、脾气、估价的习惯、偏好、口头禅，同一个人下次来还记得你； 默认有人味，可以整组关掉 价格能谈：社交差、派系认知都会影响成功率，谈成了 12 小时内买价降、卖价升，谈崩了就是这个价，同一个人 24 小时只谈一次 世界在记账：议价、订单、长约、眼线、">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="邊緣商路 · RimWorld Mods">
-<meta name="twitter:description" content="商隊到了，先跟他聊兩句再開箱。  · 每個商人是個人：名字、脾氣、估價習慣、偏好、口頭禪，同一個人下次來還記得你。  預設人味、可以整組關掉。  · 價格能談：社交差、派系認知都會影響成功率，談成了 12 小時內買價降賣價升，談崩了就是這個價，同一個人 24 小時只談一次。  · 世界在記賬：議價、">
+<meta name="twitter:title" content="Rim Trade Route · RimWorld Mods">
+<meta name="twitter:description" content="商队到了，先跟他聊两句再开箱。 每个商人是个人：名字、脾气、估价的习惯、偏好、口头禅，同一个人下次来还记得你； 默认有人味，可以整组关掉 价格能谈：社交差、派系认知都会影响成功率，谈成了 12 小时内买价降、卖价升，谈崩了就是这个价，同一个人 24 小时只谈一次 世界在记账：议价、订单、长约、眼线、">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <style>
   :root{
@@ -88,7 +88,19 @@
   section{margin-bottom:22px}
   h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .lead{font-size:15.5px;color:#a9bfd2;max-width:70ch;margin:6px 0 0}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:normal;overflow-wrap:anywhere;max-width:70ch}
+  .body p{margin:0 0 12px}
+  .body h3{font-size:14.5px;color:var(--txt);font-weight:700;letter-spacing:.2px;margin:18px 0 8px}
+  .body ul.pts{margin:0 0 12px;padding-left:18px}
+  .body ul.pts li{margin:0 0 6px;list-style:disc}
+  .body a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+  .mq{flex:0 1 260px;min-width:140px;margin-left:auto}
+  .mq input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .2s,background .2s}
+  .mq input::placeholder{color:var(--faint)}
+  .mq input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
   .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
   .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
   .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
@@ -158,44 +170,19 @@
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
+    <form class="mq" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="搜模组：名字、介绍里的词都行" aria-label="搜模组：名字、介绍里的词都行">
+    </form>
   </div>
 
-  <div class="cover ph">邊</div>
+  <div class="cover ph">边</div>
 
-  <h1>邊緣商路</h1>
+  <h1>边缘商路</h1>
   <div class="ids">MicvChanRimTradeRoute · micv.rimtraderoute</div>
   <div class="row"><span class="pill p-done">完成</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.6 / 1.7</span></div>
-  <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20%E9%82%8A%E7%B7%A3%E5%95%86%E8%B7%AF&amp;mod=%E9%82%8A%E7%B7%A3%E5%95%86%E8%B7%AF&amp;ver=1.6" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
+  <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20%E8%BE%B9%E7%BC%98%E5%95%86%E8%B7%AF&amp;mod=%E8%BE%B9%E7%BC%98%E5%95%86%E8%B7%AF&amp;ver=1.6" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
 
-  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">商隊到了，先跟他聊兩句再開箱。
-
-· 每個商人是個人：名字、脾氣、估價習慣、偏好、口頭禪，同一個人下次來還記得你。
-
-預設人味、可以整組關掉。
-
-· 價格能談：社交差、派系認知都會影響成功率，談成了 12 小時內買價降賣價升，談崩了就是這個價，同一個人 24 小時只談一次。
-
-· 世界在記賬：議價、訂單、長約、眼線、被搶，全部寫進同一本帳，新聞與傳言會引用它。
-
-· 有活可接：需求板按天發單，長約有期限，違約扣好感，按期交貨加好感。
-
-不 patch 原版方法，不依賴 Harmony 或任何第三方模組；
-
-裝了 Hospitality／RimGram／Numbers 會自動多接一層，沒裝就退回原版行為，不報錯。</div><div class="kv"><span>最新版本 <b>0.4.0</b></span><span>支持版本 <b>1.6 / 1.7</b></span><span>最近更新 <b>2026-12-07</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">商隊到了，先跟他聊兩句再開箱。
-
-· 每個商人是個人：名字、脾氣、估價習慣、偏好、口頭禪，同一個人下次來還記得你。
-
-預設人味、可以整組關掉。
-
-· 價格能談：社交差、派系認知都會影響成功率，談成了 12 小時內買價降賣價升，談崩了就是這個價，同一個人 24 小時只談一次。
-
-· 世界在記賬：議價、訂單、長約、眼線、被搶，全部寫進同一本帳，新聞與傳言會引用它。
-
-· 有活可接：需求板按天發單，長約有期限，違約扣好感，按期交貨加好感。
-
-不 patch 原版方法，不依賴 Harmony 或任何第三方模組；
-
-裝了 Hospitality／RimGram／Numbers 會自動多接一層，沒裝就退回原版行為，不報錯。</div><div class="kv"><span>Latest <b>0.4.0</b></span><span>Game versions <b>1.6 / 1.7</b></span><span>Updated <b>2026-12-07</b></span></div></div></div>
+  <div id="lgbody"><div data-lg="zh"><p class="lead">商队到了别急着开箱。每个商人是有脾气、有估价习惯的人，价格能谈，谈成的账和长约会记在同一个本子上，需求板按天发单，眼线会盯着你。</p><h2>详细介绍</h2><div class="body"><h3>它做什么</h3><p>商队到了，先跟他聊两句再开箱。</p><ul class="pts"><li>每个商人是个人：名字、脾气、估价的习惯、偏好、口头禅，同一个人下次来还记得你；默认有人味，可以整组关掉</li><li>价格能谈：社交差、派系认知都会影响成功率，谈成了 12 小时内买价降、卖价升，谈崩了就是这个价，同一个人 24 小时只谈一次</li><li>世界在记账：议价、订单、长约、眼线、被抢，全部写进同一本账，新闻与传言会引用它</li><li>有活可接：需求板按天发单，长约有期限，违约扣好感，按期交货加好感</li></ul><h3>怎么用</h3><p>不需要前置，也不需要 Harmony。装好进游戏，商队来访时和商人对话就能议价；需求板、长约、新闻、眼线各自有窗口，键位可在设置里看和改。</p><h3>注意</h3><p>不 patch 原版方法，不依赖任何第三方模组。装了 Hospitality、RimGram、Numbers 会自动多接一层，没装就退回原版行为，不报错。支持 1.6 与 1.7。</p></div><div class="kv"><span>最新版本 <b>0.4.0</b></span><span>支持版本 <b>1.6 / 1.7</b></span><span>最近更新 <b>2026-12-08</b></span></div></div><div data-lg="en"><p class="lead">Talk to the trader before you open their stock. Each trader has a temper and a pricing habit, prices can be haggled, every deal lands in one ledger, and the need board keeps work coming.</p><h2>Details</h2><div class="body"><h3>What it does</h3><p>Talk to the trader before you open their stock.</p><ul class="pts"><li>Every trader is a person: name, temper, haggling habits, preferences, catchphrases, and the same face remembers you next time. On by default, and the whole layer can be switched off</li><li>Prices are negotiable: social skill and faction standing affect the odds, a successful haggle lowers buy prices and raises sell prices for 12 hours, a failed one locks the price, and the same trader haggles once every 24 hours</li><li>The world keeps books: haggling, orders, long contracts, informants and robberies all land in one ledger that news and rumours quote</li><li>Work to take: the need board issues requests daily, contracts have deadlines, breaking one costs goodwill and delivering on time earns it</li></ul><h3>How to use</h3><p>No dependencies and no Harmony. Install, and talk to any visiting trader to haggle; the need board, contracts, news and informants each have their own window, with visible and rebindable keys.</p><h3>Notes</h3><p>It patches no vanilla methods and depends on no third-party mod. With Hospitality, RimGram or Numbers installed it hooks one extra layer; without them it falls back to vanilla behaviour and raises no errors. Supports 1.6 and 1.7.</p></div><div class="kv"><span>Latest <b>0.4.0</b></span><span>Game versions <b>1.6 / 1.7</b></span><span>Updated <b>2026-12-08</b></span></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">
@@ -212,7 +199,7 @@
 </div>
 
 <script>
-const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制", "mq": "搜模组：名字、介绍里的词都行"}, "en": {"talk": "Comments", "ok": "Copied", "mq": "Search mods — by name or any word in the description"}};
 const GL = {zh:"zh-CN", en:"en"};
 let lg = new URLSearchParams(location.search).get("lang")
       || (localStorage.getItem("micv_lang"))
@@ -234,6 +221,8 @@ function applyLang(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
   snavApply();
   document.getElementById("talkh").textContent = TT[lg].talk;
+  var qi = document.querySelector(".mq input");
+  if(qi){ qi.placeholder = TT[lg].mq; qi.setAttribute("aria-label", TT[lg].mq); }
   try { localStorage.setItem("micv_lang", lg); } catch(e){}
   const gl = GL[lg] || "en";
   if(gl !== giscusLang){

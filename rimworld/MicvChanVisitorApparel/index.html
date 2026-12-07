@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visitor Apparel · RimWorld Mods</title>
-<meta name="description" content="Outfits every outsider pawn entering the map, including hostile raiders, visitors, caravans, refugees, aid, quest guests, and lone passersby.  Apparel">
+<meta name="description" content="给每一个进入地图的外来小人穿上衣服，包括敌对袭击者、访客、商队、难民、援助、任务来客和路过的散人。 衣服凭空生成、直接穿上，没有换装工作，也没有换装动画。 不合季节的旧衣服直接销毁，而不是掉在地图上。 武器、配件和种族标志性的服装不动。 装备选择跟着实时温度、种族耐温、派系科技等级和当前环境危害（毒">
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanVisitorApparel/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanVisitorApparel/">
 <meta property="og:title" content="Visitor Apparel · RimWorld Mods">
-<meta property="og:description" content="Outfits every outsider pawn entering the map, including hostile raiders, visitors, caravans, refugees, aid, quest guests, and lone passersby.  Apparel">
+<meta property="og:description" content="给每一个进入地图的外来小人穿上衣服，包括敌对袭击者、访客、商队、难民、援助、任务来客和路过的散人。 衣服凭空生成、直接穿上，没有换装工作，也没有换装动画。 不合季节的旧衣服直接销毁，而不是掉在地图上。 武器、配件和种族标志性的服装不动。 装备选择跟着实时温度、种族耐温、派系科技等级和当前环境危害（毒">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Visitor Apparel · RimWorld Mods">
-<meta name="twitter:description" content="Outfits every outsider pawn entering the map, including hostile raiders, visitors, caravans, refugees, aid, quest guests, and lone passersby.  Apparel">
+<meta name="twitter:description" content="给每一个进入地图的外来小人穿上衣服，包括敌对袭击者、访客、商队、难民、援助、任务来客和路过的散人。 衣服凭空生成、直接穿上，没有换装工作，也没有换装动画。 不合季节的旧衣服直接销毁，而不是掉在地图上。 武器、配件和种族标志性的服装不动。 装备选择跟着实时温度、种族耐温、派系科技等级和当前环境危害（毒">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <style>
   :root{
@@ -88,7 +88,19 @@
   section{margin-bottom:22px}
   h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .lead{font-size:15.5px;color:#a9bfd2;max-width:70ch;margin:6px 0 0}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:normal;overflow-wrap:anywhere;max-width:70ch}
+  .body p{margin:0 0 12px}
+  .body h3{font-size:14.5px;color:var(--txt);font-weight:700;letter-spacing:.2px;margin:18px 0 8px}
+  .body ul.pts{margin:0 0 12px;padding-left:18px}
+  .body ul.pts li{margin:0 0 6px;list-style:disc}
+  .body a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+  .mq{flex:0 1 260px;min-width:140px;margin-left:auto}
+  .mq input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .2s,background .2s}
+  .mq input::placeholder{color:var(--faint)}
+  .mq input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
   .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
   .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
   .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
@@ -158,6 +170,9 @@
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
+    <form class="mq" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="搜模组：名字、介绍里的词都行" aria-label="搜模组：名字、介绍里的词都行">
+    </form>
   </div>
 
   <div class="cover ph">V</div>
@@ -167,31 +182,7 @@
   <div class="row"><span class="pill p-done">完成</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
   <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20Visitor%20Apparel&amp;mod=Visitor%20Apparel&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
 
-  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">Outfits every outsider pawn entering the map, including hostile raiders, visitors, caravans, refugees, aid, quest guests, and lone passersby.
-
-Apparel is generated out of thin air and worn directly; no outfit Job, no swap animation.
-
-Off-season old clothes are destroyed instead of dropped on the map.
-
-Weapons, accessories, and iconic native apparel are left alone.
-
-Gear follows live temperature, race tolerance, faction tech level, and active environmental hazards (toxic haze, fallout).
-
-Races without apparel slots are skipped and logged.
-
-All rules are configurable; the mod exposes filter, takeover, and callback hooks for other mods.</div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-07</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">Outfits every outsider pawn entering the map, including hostile raiders, visitors, caravans, refugees, aid, quest guests, and lone passersby.
-
-Apparel is generated out of thin air and worn directly; no outfit Job, no swap animation.
-
-Off-season old clothes are destroyed instead of dropped on the map.
-
-Weapons, accessories, and iconic native apparel are left alone.
-
-Gear follows live temperature, race tolerance, faction tech level, and active environmental hazards (toxic haze, fallout).
-
-Races without apparel slots are skipped and logged.
-
-All rules are configurable; the mod exposes filter, takeover, and callback hooks for other mods.</div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-07</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
+  <div id="lgbody"><div data-lg="zh"><p class="lead">每个进地图的外来小人都会穿上合身的衣服，袭击者、访客、商队、难民都算。装备跟着实时温度、种族耐温和环境危害走，过季的旧衣服直接销毁，不掉在地上。</p><h2>详细介绍</h2><div class="body"><h3>它做什么</h3><p>给每一个进入地图的外来小人穿上衣服，包括敌对袭击者、访客、商队、难民、援助、任务来客和路过的散人。</p><p>衣服凭空生成、直接穿上，没有换装工作，也没有换装动画。不合季节的旧衣服直接销毁，而不是掉在地图上。武器、配件和种族标志性的服装不动。</p><h3>怎么用</h3><p>装备选择跟着实时温度、种族耐温、派系科技等级和当前环境危害（毒雾、辐射落尘）走。没有服装栏位的种族会跳过并记一笔。所有规则都可配，也留了过滤、接管和回调接口给别的模组用。</p><h3>注意</h3><p>需要 Harmony。支持 1.7。</p></div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-08</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><p class="lead">Every outsider pawn entering the map gets apparel generated and worn on the spot, matched to live temperature, race tolerance, faction tech level and active hazards. Out-of-season old clothes are destroyed, not dropped.</p><h2>Details</h2><div class="body"><h3>What it does</h3><p>Clothes every outsider pawn entering the map — hostile raiders, visitors, caravans, refugees, aid parties, quest guests and lone passersby.</p><p>Apparel is generated out of thin air and worn immediately: no outfit job, no swap animation. Off-season old clothes are destroyed rather than dropped on the map. Weapons, accessories and iconic native apparel are left alone.</p><h3>How to use</h3><p>Gear follows live temperature, race tolerance, faction tech level and active environmental hazards (toxic haze, fallout). Races without apparel slots are skipped and logged. Every rule is configurable, and filter, takeover and callback hooks are exposed for other mods.</p><h3>Notes</h3><p>Requires Harmony. Supports 1.7.</p></div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-08</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">
@@ -208,7 +199,7 @@ All rules are configurable; the mod exposes filter, takeover, and callback hooks
 </div>
 
 <script>
-const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制", "mq": "搜模组：名字、介绍里的词都行"}, "en": {"talk": "Comments", "ok": "Copied", "mq": "Search mods — by name or any word in the description"}};
 const GL = {zh:"zh-CN", en:"en"};
 let lg = new URLSearchParams(location.search).get("lang")
       || (localStorage.getItem("micv_lang"))
@@ -230,6 +221,8 @@ function applyLang(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
   snavApply();
   document.getElementById("talkh").textContent = TT[lg].talk;
+  var qi = document.querySelector(".mq input");
+  if(qi){ qi.placeholder = TT[lg].mq; qi.setAttribute("aria-label", TT[lg].mq); }
   try { localStorage.setItem("micv_lang", lg); } catch(e){}
   const gl = GL[lg] || "en";
   if(gl !== giscusLang){

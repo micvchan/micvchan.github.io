@@ -74,6 +74,22 @@
   .by.a-ai{color:var(--dim)}
   .t{font-size:17px;font-weight:600;margin:0 0 4px;line-height:1.45}
   .s{font-size:14px;color:var(--dim);margin:0}
+  /* —— 搜索与筛选：文章索引页自己的一套，样式跟站里其它页对齐 —— */
+  .ptools{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+  .psearch{flex:1 1 220px;min-width:150px}
+  .psearch input{width:100%;padding:9px 13px;border-radius:11px;border:1px solid var(--line);
+    background:rgba(255,255,255,.045);color:var(--txt);font:inherit;font-size:14px;outline:none;
+    transition:border-color .2s,background .2s}
+  .psearch input::placeholder{color:var(--faint)}
+  .psearch input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.075)}
+  .pchips{display:flex;gap:6px;flex-wrap:wrap}
+  .pchip{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;
+    color:var(--dim);font:inherit;font-size:13px;cursor:pointer;
+    transition:background .18s,border-color .18s,color .2s,translate .4s var(--jelly),scale .4s var(--jelly)}
+  .pchip:hover{color:var(--txt);border-color:#33506b;translate:0 -1px}
+  .pchip:active{translate:0 1px;scale:1.04 .93;transition:translate .12s var(--sink),scale .12s var(--sink)}
+  .pchip.on{background:rgba(77,163,255,.16);border-color:rgba(77,163,255,.4);color:var(--txt)}
+  .pcount{font-size:12.5px;color:var(--faint);margin:8px 0 18px}
   .snav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;padding:9px 18px;
     background:rgba(13,21,29,calc(.74 * var(--navsolid,1)));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
     border-bottom:1px solid rgba(255,255,255,0)}
@@ -136,6 +152,12 @@
   </div>
   <h1 id="phtitle"></h1>
   <p class="tiptext" id="phtip"></p>
+  <div class="ptools">
+    <div class="psearch"><input type="search" id="pq" autocomplete="off"></div>
+    <div class="pchips" id="pcols"></div>
+    <div class="pchips" id="pyears"></div>
+  </div>
+  <p class="pcount" id="pcount"></p>
   <div id="list"></div>
 </div>
 <script>
@@ -144,6 +166,13 @@ const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all"
 const LANGNAME = {"zh": "中文", "en": "EN"};
 const COLNAME = {"news": {"zh": "游戏新闻", "en": "News"}, "dev": {"zh": "开发笔记", "en": "Dev notes"}, "tool": {"zh": "工具", "en": "Tools"}, "pick": {"zh": "推荐", "en": "Picks"}};
 const ALL = ["zh","en"];
+/* 搜索与筛选的状态：关键词、栏目、年份；关键词可以由 ?q= 带进来 */
+let pq = (new URLSearchParams(location.search).get("q") || "").trim();
+let pcol = "", pyear = "";
+const PT = {
+  zh: {all:"全部", q:"搜标题和摘要里的词", hit:"篇"},
+  en: {all:"All", q:"Search titles and summaries", hit:"of"}
+};
 let lang = new URLSearchParams(location.search).get("lang")
   || (function(){ try { return localStorage.getItem("micv_lang"); } catch(e){ return null; } })()
   || (navigator.language || "en").slice(0,2).toLowerCase();
@@ -158,15 +187,48 @@ function snavApply(){
     a.textContent = en ? a.getAttribute("data-e") : a.getAttribute("data-z");
   }
 }
+function renderChips(){
+  const x = PT[lang] || PT.en;
+  const cols = [...new Set(POSTS.map(p => p.col))];
+  document.getElementById("pcols").innerHTML =
+    `<button class="pchip${pcol === "" ? " on" : ""}" data-c="">${x.all}</button>` +
+    cols.map(c => {
+      const cn = COLNAME[c] || COLNAME.dev;
+      return `<button class="pchip${pcol === c ? " on" : ""}" data-c="${c}">${cn[lang] || cn.zh}</button>`;
+    }).join("");
+  const years = [...new Set(POSTS.map(p => (p.date || "").slice(0,4)))].filter(Boolean).sort().reverse();
+  document.getElementById("pyears").innerHTML =
+    `<button class="pchip${pyear === "" ? " on" : ""}" data-y="">${x.all}</button>` +
+    years.map(y => `<button class="pchip${pyear === y ? " on" : ""}" data-y="${y}">${y}</button>`).join("");
+  const qi = document.getElementById("pq");
+  qi.placeholder = x.q;
+  if(document.activeElement !== qi) qi.value = pq;
+}
+
+function matches(p){
+  if(pcol && p.col !== pcol) return false;
+  if(pyear && (p.date || "").slice(0,4) !== pyear) return false;
+  const q = pq.trim().toLowerCase();
+  if(!q) return true;
+  return ((pick(p.title) || "") + " " + (pick(p.summary) || "")).toLowerCase().includes(q);
+}
+
 function render(){
   const u = UI[lang] || UI.en;
   document.getElementById("phtitle").textContent = u.title;
   document.getElementById("phtip").textContent = u.sun + " MicVChan / AI 君 · MicVChan";
   document.getElementById("langs").innerHTML = ALL.map(l =>
     `<button class="lang${l === lang ? " on" : ""}" data-l="${l}">${LANGNAME[l]}</button>`).join("");
+  renderChips();
   const box = document.getElementById("list");
-  if(!POSTS.length){ box.innerHTML = `<p>${u.none}</p>`; return; }
-  box.innerHTML = POSTS.map(p => {
+  const cnt = document.getElementById("pcount");
+  if(!POSTS.length){ box.innerHTML = `<p>${u.none}</p>`; cnt.textContent = ""; return; }
+  const list = POSTS.filter(matches);
+  const x = PT[lang] || PT.en;
+  cnt.textContent = list.length === POSTS.length
+    ? `${POSTS.length} ${x.hit}` : `${list.length} / ${POSTS.length} ${x.hit}`;
+  if(!list.length){ box.innerHTML = `<p class="s">${u.none}</p>`; return; }
+  box.innerHTML = list.map(p => {
     const cn = COLNAME[p.col] || COLNAME.dev;
     return `<a class="post" href="${encodeURIComponent(p.slug)}/">
       <div class="meta"><span class="col">${cn[lang] || cn.zh}</span><span>${p.date}</span>
@@ -176,6 +238,15 @@ function render(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lang] || "zh-CN";
   if(window.snavApply) snavApply();
 }
+document.getElementById("pq").addEventListener("input", e => { pq = e.target.value; render(); });
+document.getElementById("pcols").addEventListener("click", e => {
+  const b = e.target.closest(".pchip"); if(!b) return;
+  pcol = b.dataset.c; render();
+});
+document.getElementById("pyears").addEventListener("click", e => {
+  const b = e.target.closest(".pchip"); if(!b) return;
+  pyear = b.dataset.y; render();
+});
 document.getElementById("langs").addEventListener("click", e => {
   const b = e.target.closest(".lang"); if(!b) return;
   lang = b.dataset.l;

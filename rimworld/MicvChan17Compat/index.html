@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1.7 Compat Fix · RimWorld Mods</title>
-<meta name="description" content="给 1.7（Waylith）用的兜底补丁，只做三件小事，不改任何原版或模组文件。  一是让 GenTypes.SameOrSubclassOf 收到空 Type 时返回 false——1.7 生成起始方案时会遍历 def 调这个方法，只要有个 def 的 class 为空就整体抛空引用，表现是「生成">
+<meta name="description" content="1.7（Waylith）下有两处空引用会直接把人卡住，本模组只补这两处，不改任何原版或模组文件。 `GenTypes.SameOrSubclassOf(Type, Type)` 收到空 Type 时返回 false。 1.7 的 `ReadingPolicyDatabase.GenerateStar">
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChan17Compat/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChan17Compat/">
 <meta property="og:title" content="1.7 Compat Fix · RimWorld Mods">
-<meta property="og:description" content="给 1.7（Waylith）用的兜底补丁，只做三件小事，不改任何原版或模组文件。  一是让 GenTypes.SameOrSubclassOf 收到空 Type 时返回 false——1.7 生成起始方案时会遍历 def 调这个方法，只要有个 def 的 class 为空就整体抛空引用，表现是「生成">
+<meta property="og:description" content="1.7（Waylith）下有两处空引用会直接把人卡住，本模组只补这两处，不改任何原版或模组文件。 `GenTypes.SameOrSubclassOf(Type, Type)` 收到空 Type 时返回 false。 1.7 的 `ReadingPolicyDatabase.GenerateStar">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="1.7 Compat Fix · RimWorld Mods">
-<meta name="twitter:description" content="给 1.7（Waylith）用的兜底补丁，只做三件小事，不改任何原版或模组文件。  一是让 GenTypes.SameOrSubclassOf 收到空 Type 时返回 false——1.7 生成起始方案时会遍历 def 调这个方法，只要有个 def 的 class 为空就整体抛空引用，表现是「生成">
+<meta name="twitter:description" content="1.7（Waylith）下有两处空引用会直接把人卡住，本模组只补这两处，不改任何原版或模组文件。 `GenTypes.SameOrSubclassOf(Type, Type)` 收到空 Type 时返回 false。 1.7 的 `ReadingPolicyDatabase.GenerateStar">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <style>
   :root{
@@ -88,7 +88,19 @@
   section{margin-bottom:22px}
   h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .lead{font-size:15.5px;color:#a9bfd2;max-width:70ch;margin:6px 0 0}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:normal;overflow-wrap:anywhere;max-width:70ch}
+  .body p{margin:0 0 12px}
+  .body h3{font-size:14.5px;color:var(--txt);font-weight:700;letter-spacing:.2px;margin:18px 0 8px}
+  .body ul.pts{margin:0 0 12px;padding-left:18px}
+  .body ul.pts li{margin:0 0 6px;list-style:disc}
+  .body a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+  .mq{flex:0 1 260px;min-width:140px;margin-left:auto}
+  .mq input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .2s,background .2s}
+  .mq input::placeholder{color:var(--faint)}
+  .mq input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
   .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
   .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
   .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
@@ -158,6 +170,9 @@
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
+    <form class="mq" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="搜模组：名字、介绍里的词都行" aria-label="搜模组：名字、介绍里的词都行">
+    </form>
   </div>
 
   <div class="cover ph">1</div>
@@ -167,23 +182,7 @@
   <div class="row"><span class="pill p-done">完成</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
   <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%201.7%20%E5%85%BC%E5%AE%B9%E4%BF%AE%E5%A4%8D&amp;mod=1.7%20%E5%85%BC%E5%AE%B9%E4%BF%AE%E5%A4%8D&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
 
-  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">给 1.7（Waylith）用的兜底补丁，只做三件小事，不改任何原版或模组文件。
-
-一是让 GenTypes.SameOrSubclassOf 收到空 Type 时返回 false——1.7 生成起始方案时会遍历 def 调这个方法，只要有个 def 的 class 为空就整体抛空引用，表现是「生成地图时出错」；
-
-二是把 modContentPack 为空的 OptionCategoryDef 挂回 Core，否则选项窗口每帧抛异常、一片空白；
-
-三是两个修复都会在 Player.log 留 [MICVCHAN 1.7 Compat] 记录，方便定位是哪个 def 出问题。
-
-停用即恢复原版行为。</div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>崩溃修复</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">A fallback patch for 1.7 (Waylith) that does three small things without touching any vanilla or mod file.
-
-First, GenTypes.SameOrSubclassOf returns false when handed a null Type — 1.7&#x27;s starting-policy generation walks defs through that call, and a single def with an empty class makes the whole pass throw, which surfaces as &quot;error generating map&quot;.
-
-Second, OptionCategoryDefs whose modContentPack is null are re-attached to Core, otherwise the options window throws every frame and renders blank.
-
-Third, both fixes leave a [MICVCHAN 1.7 Compat] line in Player.log naming the offending def.
-
-Disable the mod to return to vanilla behaviour.</div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Crash fixes</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
+  <div id="lgbody"><div data-lg="zh"><p class="lead">给 1.7 用的兜底补丁：空 Type 判定返回 false、modContentPack 为空的选项分类挂回 Core。修掉「生成地图时出错」和「选项窗口一片空白」两个崩点，不碰原版和别的模组文件，停用即还原。</p><h2>详细介绍</h2><div class="body"><h3>它解决什么</h3><p>1.7（Waylith）下有两处空引用会直接把人卡住，本模组只补这两处，不改任何原版或模组文件。</p><ul class="pts"><li>`GenTypes.SameOrSubclassOf(Type, Type)` 收到空 Type 时返回 false。1.7 的 `ReadingPolicyDatabase.GenerateStartingPolicies` 会遍历 def 调它，只要有一个 def 的 class 为空就整体抛 NullReferenceException，表现是「生成地图时出错」，载入存档也会在 Game 构造阶段失败。</li><li>把 `modContentPack` 为空的 `OptionCategoryDef` 挂回 Core。1.7 的 `Dialog_Options.PostOpen` 与 `DoWindowContents` 都直接读 `OptionCategoryDef.modContentPack.IsOfficialMod`，为空就每帧抛异常，表现是「选项」窗口一片空白。</li></ul><h3>怎么用</h3><p>排进模组列表即可，不需要设置。修复触发时 Player.log 会留下 `[MICVCHAN 1.7 Compat]` 开头的记录，用它可以反查是哪个 def 出的问题。</p><h3>注意</h3><p>停用即恢复原版行为，两处报错会回来。需要 Harmony。</p></div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>崩溃修复</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><p class="lead">A compatibility shim for 1.7: guards the null-Type check used by policy generation, and re-attaches option categories whose modContentPack is null. Fixes the &#x27;error generating map&#x27; crash and the blank options window. Nothing is patched on disk; disable to revert.</p><h2>Details</h2><div class="body"><h3>What it fixes</h3><p>Under 1.7 (Waylith) two null references can hard-stop the game. This mod patches exactly those two and touches no vanilla or mod files.</p><ul class="pts"><li>`GenTypes.SameOrSubclassOf(Type, Type)` now returns false when handed a null Type. In 1.7, `ReadingPolicyDatabase.GenerateStartingPolicies` walks every def and calls it, so a single def with an empty class throws a NullReferenceException for the whole loop — the &quot;error while generating map&quot; symptom, and saves also fail during Game construction.</li><li>`OptionCategoryDef`s with a null `modContentPack` are reattached to Core. `Dialog_Options.PostOpen` and `DoWindowContents` read `OptionCategoryDef.modContentPack.IsOfficialMod` every frame, so a null throws continuously and the Options window renders blank.</li></ul><h3>How to use</h3><p>Drop it into your mod list; there is nothing to configure. When a fix fires, Player.log gets a line starting with `[MICVCHAN 1.7 Compat]` so you can trace which def caused it.</p><h3>Notes</h3><p>Disable the mod to get vanilla behaviour back, red errors included. Requires Harmony.</p></div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Crash fixes</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">
@@ -200,7 +199,7 @@ Disable the mod to return to vanilla behaviour.</div><div class="kv"><span>Lates
 </div>
 
 <script>
-const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制", "mq": "搜模组：名字、介绍里的词都行"}, "en": {"talk": "Comments", "ok": "Copied", "mq": "Search mods — by name or any word in the description"}};
 const GL = {zh:"zh-CN", en:"en"};
 let lg = new URLSearchParams(location.search).get("lang")
       || (localStorage.getItem("micv_lang"))
@@ -222,6 +221,8 @@ function applyLang(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
   snavApply();
   document.getElementById("talkh").textContent = TT[lg].talk;
+  var qi = document.querySelector(".mq input");
+  if(qi){ qi.placeholder = TT[lg].mq; qi.setAttribute("aria-label", TT[lg].mq); }
   try { localStorage.setItem("micv_lang", lg); } catch(e){}
   const gl = GL[lg] || "en";
   if(gl !== giscusLang){

@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fix: Giddy-Up Animal Cache · RimWorld Mods</title>
-<meta name="description" content="治 1.7 每次启动刷 44 条的 [Giddy-Up] AllWildAnimals 报错。  根因是有模组留下 race 为空的 PawnKindDef，BiomeDef.CommonalityOfAnimal 直接读 RaceProps，于是整条野生动物枚举挂掉，骑乘用的生物群系缓存也建不起来">
+<meta name="description" content="1.7 下 Player.log 每次启动刷 44 条 `[Giddy-Up] An error occured calling AllWildAnimals.`，堆栈落在 `PawnKindDef.get_RaceProps` → `BiomeDef.CommonalityOfAnimal` → ">
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanDebugFixGiddyUp/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanDebugFixGiddyUp/">
 <meta property="og:title" content="Fix: Giddy-Up Animal Cache · RimWorld Mods">
-<meta property="og:description" content="治 1.7 每次启动刷 44 条的 [Giddy-Up] AllWildAnimals 报错。  根因是有模组留下 race 为空的 PawnKindDef，BiomeDef.CommonalityOfAnimal 直接读 RaceProps，于是整条野生动物枚举挂掉，骑乘用的生物群系缓存也建不起来">
+<meta property="og:description" content="1.7 下 Player.log 每次启动刷 44 条 `[Giddy-Up] An error occured calling AllWildAnimals.`，堆栈落在 `PawnKindDef.get_RaceProps` → `BiomeDef.CommonalityOfAnimal` → ">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fix: Giddy-Up Animal Cache · RimWorld Mods">
-<meta name="twitter:description" content="治 1.7 每次启动刷 44 条的 [Giddy-Up] AllWildAnimals 报错。  根因是有模组留下 race 为空的 PawnKindDef，BiomeDef.CommonalityOfAnimal 直接读 RaceProps，于是整条野生动物枚举挂掉，骑乘用的生物群系缓存也建不起来">
+<meta name="twitter:description" content="1.7 下 Player.log 每次启动刷 44 条 `[Giddy-Up] An error occured calling AllWildAnimals.`，堆栈落在 `PawnKindDef.get_RaceProps` → `BiomeDef.CommonalityOfAnimal` → ">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <style>
   :root{
@@ -88,7 +88,19 @@
   section{margin-bottom:22px}
   h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .lead{font-size:15.5px;color:#a9bfd2;max-width:70ch;margin:6px 0 0}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:normal;overflow-wrap:anywhere;max-width:70ch}
+  .body p{margin:0 0 12px}
+  .body h3{font-size:14.5px;color:var(--txt);font-weight:700;letter-spacing:.2px;margin:18px 0 8px}
+  .body ul.pts{margin:0 0 12px;padding-left:18px}
+  .body ul.pts li{margin:0 0 6px;list-style:disc}
+  .body a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+  .mq{flex:0 1 260px;min-width:140px;margin-left:auto}
+  .mq input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .2s,background .2s}
+  .mq input::placeholder{color:var(--faint)}
+  .mq input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
   .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
   .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
   .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
@@ -158,6 +170,9 @@
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
+    <form class="mq" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="搜模组：名字、介绍里的词都行" aria-label="搜模组：名字、介绍里的词都行">
+    </form>
   </div>
 
   <div class="cover ph">修</div>
@@ -167,21 +182,7 @@
   <div class="row"><span class="pill p-done">完成</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
   <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20%E4%BF%AE%E5%A4%8D%EF%BC%9AGiddy-Up%20%E5%8A%A8%E7%89%A9%E7%BC%93%E5%AD%98&amp;mod=%E4%BF%AE%E5%A4%8D%EF%BC%9AGiddy-Up%20%E5%8A%A8%E7%89%A9%E7%BC%93%E5%AD%98&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
 
-  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">治 1.7 每次启动刷 44 条的 [Giddy-Up] AllWildAnimals 报错。
-
-根因是有模组留下 race 为空的 PawnKindDef，BiomeDef.CommonalityOfAnimal 直接读 RaceProps，于是整条野生动物枚举挂掉，骑乘用的生物群系缓存也建不起来。
-
-补丁把这类定义当作「不产该动物」跳过，并把 defName 写进日志方便追责。
-
-和「1.7 兼容修复」分开打包、各自一个 packageId，互不覆盖；
-
-不改任何原版或模组文件。</div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>兼容修复</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">Cures the 44 [Giddy-Up] AllWildAnimals errors thrown on every 1.7 startup.
-
-The cause is a PawnKindDef left behind with a null race: BiomeDef.CommonalityOfAnimal reads RaceProps directly, so the whole wild-animal enumeration dies and Giddy-Up&#x27;s mount biome cache never builds.
-
-The patch treats such defs as &quot;does not spawn here&quot;, skips them, and logs their defName so the culprit can be named.
-
-It ships as its own packageId, separate from the 1.7 compat fix, so the two never overwrite each other, and it changes no vanilla or mod file.</div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Compatibility</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
+  <div id="lgbody"><div data-lg="zh"><p class="lead">修 Giddy-Up 在 1.7 启动时刷 44 条野生动物缓存报错：有模组留下 race 为空的 PawnKindDef，导致生物群系动物枚举全挂、骑乘缓存建不起来。补丁把这类定义当作「不产该动物」跳过，并记下 defName 方便追责。</p><h2>详细介绍</h2><div class="body"><h3>它解决什么</h3><p>1.7 下 Player.log 每次启动刷 44 条 `[Giddy-Up] An error occured calling AllWildAnimals.`，堆栈落在 `PawnKindDef.get_RaceProps` → `BiomeDef.CommonalityOfAnimal` → `BiomeDef.get_AllWildAnimals` → `GiddyUp.MountUtility.BuildAnimalBiomeCache`。</p><p>根因是有模组留下了 race 为 null 的 PawnKindDef（1.7 移植没补 race 栏位）。`BiomeDef.CommonalityOfAnimal` 直接读 `animalDef.RaceProps`，整个野生动物枚举全挂，Giddy-Up 骑乘用的动物生物群系缓存也跟着建不起来。</p><h3>怎么用</h3><p>给 `BiomeDef.CommonalityOfAnimal` 挂一个 Prefix，遇到 race 为 null 的 PawnKindDef 直接返回 0，等于「这个生物群系不产这只动物」，同时在日志里打一次它的 defName，方便回头找是哪个模组没补 race。装上即生效，没有设置项。</p><h3>注意</h3><p>独立的 debug 补丁，与「1.7 兼容修复」各自一个 packageId，互不覆盖。不解剖、不修改任何原版或模组文件；停用即恢复原状。需要 Harmony。</p></div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>兼容修复</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><p class="lead">Stops the 44-error spam Giddy-Up throws on 1.7 startup: a PawnKindDef with a null race breaks the biome animal enumeration and the mount cache. Such defs are skipped (treated as &#x27;not native here&#x27;) and logged by defName.</p><h2>Details</h2><div class="body"><h3>What it fixes</h3><p>On 1.7 Player.log fills with 44 lines of `[Giddy-Up] An error occured calling AllWildAnimals.` every launch, with the stack running `PawnKindDef.get_RaceProps` → `BiomeDef.CommonalityOfAnimal` → `BiomeDef.get_AllWildAnimals` → `GiddyUp.MountUtility.BuildAnimalBiomeCache`.</p><p>The cause is a mod shipping PawnKindDefs with a null race (1.7 ports that never filled the race field). `BiomeDef.CommonalityOfAnimal` dereferences `animalDef.RaceProps`, so the whole wild animal enumeration dies and Giddy-Up&#x27;s mount cache cannot be built.</p><h3>How to use</h3><p>A prefix on `BiomeDef.CommonalityOfAnimal` returns 0 for PawnKindDefs with a null race — &quot;this biome does not spawn that animal&quot; — and logs the defName once so you can track down the mod that skipped the race field. Install and play; no settings.</p><h3>Notes</h3><p>A standalone debug patch with its own packageId, separate from &quot;1.7 Compat Fix&quot;. It patches nothing on disk; disabling restores the original behaviour. Requires Harmony.</p></div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Compatibility</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">
@@ -198,7 +199,7 @@ It ships as its own packageId, separate from the 1.7 compat fix, so the two neve
 </div>
 
 <script>
-const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制", "mq": "搜模组：名字、介绍里的词都行"}, "en": {"talk": "Comments", "ok": "Copied", "mq": "Search mods — by name or any word in the description"}};
 const GL = {zh:"zh-CN", en:"en"};
 let lg = new URLSearchParams(location.search).get("lang")
       || (localStorage.getItem("micv_lang"))
@@ -220,6 +221,8 @@ function applyLang(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
   snavApply();
   document.getElementById("talkh").textContent = TT[lg].talk;
+  var qi = document.querySelector(".mq input");
+  if(qi){ qi.placeholder = TT[lg].mq; qi.setAttribute("aria-label", TT[lg].mq); }
   try { localStorage.setItem("micv_lang", lg); } catch(e){}
   const gl = GL[lg] || "en";
   if(gl !== giscusLang){

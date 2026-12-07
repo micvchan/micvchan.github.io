@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fix: Team Builders Miner · RimWorld Mods</title>
-<meta name="description" content="Team Builders（1.5/1.6 时代）在 1.7 下会自己跳过「矿工重定向」补丁：它按旧参数名 c 绑 WorkGiver_Scanner.JobOnCell 的第二个参数，1.7 已把该参数改名成 cell，Harmony 找不到就直接抛异常，表现为点了「喊矿工」没反应、日志里是 Pa">
+<meta name="description" content="Team Builders（1.5 / 1.6 时代）在 1.7 下会自己跳过「矿工重定向」补丁：它按参数名 c 绑 `WorkGiver_Scanner.JobOnCell` 的第二个参数，1.7 已把这个参数改名为 cell，Harmony 找不到就直接抛异常。 表现是点了「喊矿工」没有反应，日">
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanTeamBuildFix/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanTeamBuildFix/">
 <meta property="og:title" content="Fix: Team Builders Miner · RimWorld Mods">
-<meta property="og:description" content="Team Builders（1.5/1.6 时代）在 1.7 下会自己跳过「矿工重定向」补丁：它按旧参数名 c 绑 WorkGiver_Scanner.JobOnCell 的第二个参数，1.7 已把该参数改名成 cell，Harmony 找不到就直接抛异常，表现为点了「喊矿工」没反应、日志里是 Pa">
+<meta property="og:description" content="Team Builders（1.5 / 1.6 时代）在 1.7 下会自己跳过「矿工重定向」补丁：它按参数名 c 绑 `WorkGiver_Scanner.JobOnCell` 的第二个参数，1.7 已把这个参数改名为 cell，Harmony 找不到就直接抛异常。 表现是点了「喊矿工」没有反应，日">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fix: Team Builders Miner · RimWorld Mods">
-<meta name="twitter:description" content="Team Builders（1.5/1.6 时代）在 1.7 下会自己跳过「矿工重定向」补丁：它按旧参数名 c 绑 WorkGiver_Scanner.JobOnCell 的第二个参数，1.7 已把该参数改名成 cell，Harmony 找不到就直接抛异常，表现为点了「喊矿工」没反应、日志里是 Pa">
+<meta name="twitter:description" content="Team Builders（1.5 / 1.6 时代）在 1.7 下会自己跳过「矿工重定向」补丁：它按参数名 c 绑 `WorkGiver_Scanner.JobOnCell` 的第二个参数，1.7 已把这个参数改名为 cell，Harmony 找不到就直接抛异常。 表现是点了「喊矿工」没有反应，日">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <style>
   :root{
@@ -88,7 +88,19 @@
   section{margin-bottom:22px}
   h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .lead{font-size:15.5px;color:#a9bfd2;max-width:70ch;margin:6px 0 0}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:normal;overflow-wrap:anywhere;max-width:70ch}
+  .body p{margin:0 0 12px}
+  .body h3{font-size:14.5px;color:var(--txt);font-weight:700;letter-spacing:.2px;margin:18px 0 8px}
+  .body ul.pts{margin:0 0 12px;padding-left:18px}
+  .body ul.pts li{margin:0 0 6px;list-style:disc}
+  .body a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+  .mq{flex:0 1 260px;min-width:140px;margin-left:auto}
+  .mq input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .2s,background .2s}
+  .mq input::placeholder{color:var(--faint)}
+  .mq input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
   .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
   .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
   .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
@@ -158,6 +170,9 @@
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
+    <form class="mq" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="搜模组：名字、介绍里的词都行" aria-label="搜模组：名字、介绍里的词都行">
+    </form>
   </div>
 
   <div class="cover ph">修</div>
@@ -167,15 +182,7 @@
   <div class="row"><span class="pill p-done">完成</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
   <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20%E4%BF%AE%E5%A4%8D%EF%BC%9ATeam%20Builders%20%E7%9F%BF%E5%B7%A5&amp;mod=%E4%BF%AE%E5%A4%8D%EF%BC%9ATeam%20Builders%20%E7%9F%BF%E5%B7%A5&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
 
-  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">Team Builders（1.5/1.6 时代）在 1.7 下会自己跳过「矿工重定向」补丁：它按旧参数名 c 绑 WorkGiver_Scanner.JobOnCell 的第二个参数，1.7 已把该参数改名成 cell，Harmony 找不到就直接抛异常，表现为点了「喊矿工」没反应、日志里是 Parameter &quot;c&quot; not found 的 WARN。
-
-本模组不碰对方 dll：自己挂一个按位置取参的 Prefix，再把调用原样转发给对方原逻辑，逻辑一行不复刻。
-
-对方修好后自动让位，停用即恢复到「补丁被跳过」的原状。</div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-05</b></span><span>分类 <b>兼容修复</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">Team Builders (a 1.5/1.6-era mod) skips its own miner-redirect patch on 1.7: it binds the second argument of WorkGiver_Scanner.JobOnCell by the old name c, but 1.7 renamed it to cell, so Harmony throws and the patch is dropped — clicking &quot;call miners&quot; does nothing and the log shows a Parameter &quot;c&quot; not found warning.
-
-This mod never touches the other dll: it installs its own Prefix that grabs the argument positionally and forwards the call to Team Builders&#x27; original logic, reproducing none of it.
-
-When upstream fixes itself this mod stands down, and disabling it restores the skipped-patch state.</div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-05</b></span><span>Category <b>Compatibility</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
+  <div id="lgbody"><div data-lg="zh"><p class="lead">修 Team Builders 在 1.7 下「喊矿工没反应」：它按旧参数名 c 绑 JobOnCell，1.7 改成 cell 后 Harmony 找不到就整段跳过。这里按位置取参再原样转发，不复刻逻辑，对方修好后自动让位。</p><h2>详细介绍</h2><div class="body"><h3>它解决什么</h3><p>Team Builders（1.5 / 1.6 时代）在 1.7 下会自己跳过「矿工重定向」补丁：它按参数名 c 绑 `WorkGiver_Scanner.JobOnCell` 的第二个参数，1.7 已把这个参数改名为 cell，Harmony 找不到就直接抛异常。</p><p>表现是点了「喊矿工」没有反应，日志里是 WARN：`Parameter &quot;c&quot; not found in virtual Verse.AI.Job WorkGiver_Scanner::JobOnCell`。</p><h3>怎么用</h3><p>不碰对方 dll：自己挂一个按位置取参的 Prefix，再把调用原样转发给 `TeamBuild.MinerRedirectPatcher.Prefix`，逻辑一行不复刻。装上即生效，没有设置项。</p><h3>注意</h3><p>对方哪天自己修好了，本模组会自动让位。停用即回到「补丁被跳过」的原状。需要 Harmony，并排在 Team Builders 之后。</p></div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-05</b></span><span>分类 <b>兼容修复</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><p class="lead">Fixes Team Builders&#x27; silent miner redirect on 1.7: its patch binds a renamed Harmony argument. This mod grabs the argument positionally and forwards to the original logic, and steps aside once upstream fixes it.</p><h2>Details</h2><div class="body"><h3>What it fixes</h3><p>Team Builders (a 1.5 / 1.6 era mod) skips its own miner-redirect patch on 1.7: it binds `WorkGiver_Scanner.JobOnCell`&#x27;s second argument by name as `c`, but 1.7 renamed that argument to `cell`, so Harmony finds nothing and throws.</p><p>The symptom is that &quot;call the miners&quot; does nothing, and Player.log shows a WARN: `Parameter &quot;c&quot; not found in virtual Verse.AI.Job WorkGiver_Scanner::JobOnCell`.</p><h3>How to use</h3><p>No edits to the other mod&#x27;s dll: this mod installs its own prefix that binds the argument by position and forwards the call straight to `TeamBuild.MinerRedirectPatcher.Prefix`, copying not a single line of its logic. Install and play; no settings.</p><h3>Notes</h3><p>If Team Builders ever fixes itself, this mod steps aside automatically. Disabling brings back the skipped patch. Requires Harmony loaded after Team Builders.</p></div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-05</b></span><span>Category <b>Compatibility</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">
@@ -192,7 +199,7 @@ When upstream fixes itself this mod stands down, and disabling it restores the s
 </div>
 
 <script>
-const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}};
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制", "mq": "搜模组：名字、介绍里的词都行"}, "en": {"talk": "Comments", "ok": "Copied", "mq": "Search mods — by name or any word in the description"}};
 const GL = {zh:"zh-CN", en:"en"};
 let lg = new URLSearchParams(location.search).get("lang")
       || (localStorage.getItem("micv_lang"))
@@ -214,6 +221,8 @@ function applyLang(){
   document.documentElement.lang = {zh:"zh-CN",en:"en"}[lg];
   snavApply();
   document.getElementById("talkh").textContent = TT[lg].talk;
+  var qi = document.querySelector(".mq input");
+  if(qi){ qi.placeholder = TT[lg].mq; qi.setAttribute("aria-label", TT[lg].mq); }
   try { localStorage.setItem("micv_lang", lg); } catch(e){}
   const gl = GL[lg] || "en";
   if(gl !== giscusLang){
