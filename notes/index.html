@@ -30,7 +30,8 @@
   .aurora i:nth-child(2){width:30vw;height:30vw;right:8%;top:6%;background:rgba(185,140,255,.26)}
   .aurora i:nth-child(3){width:26vw;height:26vw;left:38%;top:18%;background:rgba(72,209,164,.13)}
   .snav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:9px 18px;
-    background:rgba(13,21,29,.74);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.07)}
+    background:rgba(13,21,29,calc(.74 * var(--navsolid,1)));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,0)}
   .snav .bn{font-weight:700;color:var(--txt);text-decoration:none;font-size:15px;flex:none}
   .snav .bn i{color:var(--blue);font-style:normal}
   .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;flex:0 1 auto}
@@ -237,6 +238,21 @@
     big.removeAttribute("src");
     document.body.style.overflow = "";
   }
+})();
+</script>
+<script>
+/* 导航条只有在滚起来以后才起雾，页面顶部是整片，不留深色条 */
+(function(){
+  var raf = 0;
+  function upd(){
+    raf = 0;
+    var p = (window.scrollY || 0) / 40;
+    document.documentElement.style.setProperty("--navsolid", (p > 1 ? 1 : p).toFixed(3));
+  }
+  function onS(){ if(!raf) raf = requestAnimationFrame(upd); }
+  window.addEventListener("scroll", onS, {passive:true});
+  window.addEventListener("resize", onS);
+  upd();
 })();
 </script>
 </body>
