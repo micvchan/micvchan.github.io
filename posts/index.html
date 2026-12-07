@@ -75,8 +75,10 @@
   .t{font-size:17px;font-weight:600;margin:0 0 4px;line-height:1.45}
   .s{font-size:14px;color:var(--dim);margin:0}
   /* —— 搜索与筛选：文章索引页自己的一套，样式跟站里其它页对齐 —— */
-  .ptools{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
-  .psearch{flex:1 1 220px;min-width:150px}
+  .ptools{display:block;margin:16px 0 2px}
+  .psearch{width:100%}
+  .prow{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+  .plab{flex:none;font-size:12px;color:var(--faint);letter-spacing:.5px}
   .psearch input{width:100%;padding:9px 13px;border-radius:11px;border:1px solid var(--line);
     background:rgba(255,255,255,.045);color:var(--txt);font:inherit;font-size:14px;outline:none;
     transition:border-color .2s,background .2s}
@@ -154,9 +156,9 @@
   <p class="tiptext" id="phtip"></p>
   <div class="ptools">
     <div class="psearch"><input type="search" id="pq" autocomplete="off"></div>
-    <div class="pchips" id="pcols"></div>
-    <div class="pchips" id="pyears"></div>
   </div>
+  <div class="prow"><span class="plab" id="lcol"></span><div class="pchips" id="pcols"></div></div>
+  <div class="prow"><span class="plab" id="lyear"></span><div class="pchips" id="pyears"></div></div>
   <p class="pcount" id="pcount"></p>
   <div id="list"></div>
 </div>
@@ -170,8 +172,8 @@ const ALL = ["zh","en"];
 let pq = (new URLSearchParams(location.search).get("q") || "").trim();
 let pcol = "", pyear = "";
 const PT = {
-  zh: {all:"全部", q:"搜标题和摘要里的词", hit:"篇"},
-  en: {all:"All", q:"Search titles and summaries", hit:"of"}
+  zh: {all:"全部", q:"搜标题和摘要里的词", hit:"篇", col:"栏目", year:"年份"},
+  en: {all:"All", q:"Search titles and summaries", hit:"of", col:"Section", year:"Year"}
 };
 let lang = new URLSearchParams(location.search).get("lang")
   || (function(){ try { return localStorage.getItem("micv_lang"); } catch(e){ return null; } })()
@@ -189,6 +191,8 @@ function snavApply(){
 }
 function renderChips(){
   const x = PT[lang] || PT.en;
+  document.getElementById("lcol").textContent = x.col;
+  document.getElementById("lyear").textContent = x.year;
   const cols = [...new Set(POSTS.map(p => p.col))];
   document.getElementById("pcols").innerHTML =
     `<button class="pchip${pcol === "" ? " on" : ""}" data-c="">${x.all}</button>` +
