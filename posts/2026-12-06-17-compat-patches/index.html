@@ -592,15 +592,30 @@ apply();
 /* —— 手机上的 :active 不靠谱，按下去的手感用指针事件兜底 —— */
 (function(){
   var TXT = "article h2,article h3,article p,article li,article blockquote p,article img";
-  var held = [];
-  function clear(){ while(held.length) held.pop().classList.remove("dn"); }
+  var held = [], pdown = false, pcur = null;
+  function clear(){ while(held.length) held.pop().classList.remove("dn"); pcur = null; }
+  function pick(x, y){
+    var el = document.elementFromPoint(x, y);
+    return el && el.closest ? el.closest(TXT) : null;
+  }
+  function hold(t){
+    if(t === pcur) return;
+    clear();
+    if(t){ t.classList.add("dn"); held.push(t); pcur = t; }
+  }
   document.addEventListener("pointerdown", function(e){
-    var t = e.target && e.target.closest ? e.target.closest(TXT) : null;
-    if(t && held.indexOf(t) < 0){ t.classList.add("dn"); held.push(t); }
+    pdown = true;
+    hold(e.target && e.target.closest ? e.target.closest(TXT) : null);
   }, {passive: true});
-  window.addEventListener("pointerup", clear, {passive: true});
-  window.addEventListener("pointercancel", clear, {passive: true});
-  window.addEventListener("blur", clear);
+  /* 按住拖动：手指扫过谁就按谁，前一个自己弹回去 */
+  document.addEventListener("pointermove", function(e){
+    if(!pdown) return;
+    hold(pick(e.clientX, e.clientY));
+  }, {passive: true});
+  function upPress(){ pdown = false; clear(); }
+  window.addEventListener("pointerup", upPress, {passive: true});
+  window.addEventListener("pointercancel", upPress, {passive: true});
+  window.addEventListener("blur", upPress);
 })();
 </script>
 <script>
