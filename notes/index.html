@@ -111,6 +111,16 @@
   @media(max-width:900px){ .pgrid{columns:3} }
   @media(max-width:660px){ .snav{padding:8px 12px;gap:10px} .snav nav a{padding:5px 8px;font-size:13px}
     .wrap{padding:22px 14px 60px} h1{font-size:23px} body{font-size:15px} .pgrid{columns:2} }
+  /* —— 统一按钮手感：全站照抄 RimWorld 游戏分类键那一下 —— */
+  .lg,.links a,.snav nav a{
+    transform:none;translate:0 0;scale:1 1;
+    transition:translate .42s var(--jelly),scale .42s var(--jelly),
+      background .18s,border-color .18s,color .2s,box-shadow .3s}
+  .lg:hover,.links a:hover,.snav nav a:hover{
+    transform:none;translate:0 -1.5px}
+  .lg:active,.links a:active,.snav nav a:active{
+    transform:none;transition:translate .1s var(--sink),scale .1s var(--sink);
+    translate:0 1.5px;scale:1.05 .9}
 </style>
 </head>
 <body>

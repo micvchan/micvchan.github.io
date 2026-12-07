@@ -117,6 +117,16 @@
   .snav .langs{flex:none;margin-left:4px;margin-right:0}
   @media(max-width:660px){ .snav{padding:8px 12px;gap:10px;margin:-14px -14px 16px}
     .snav nav a{padding:5px 8px;font-size:13px} }
+  /* —— 统一按钮手感：全站照抄 RimWorld 游戏分类键那一下 —— */
+  .btn,.bar a,.nav a,.lang,.snav nav a{
+    transform:none;translate:0 0;scale:1 1;
+    transition:translate .42s var(--jelly),scale .42s var(--jelly),
+      background .18s,border-color .18s,color .2s,box-shadow .3s}
+  .btn:hover,.bar a:hover,.nav a:hover,.lang:hover,.snav nav a:hover{
+    transform:none;translate:0 -1.5px}
+  .btn:active,.bar a:active,.nav a:active,.lang:active,.snav nav a:active{
+    transform:none;translate:0 1.5px;scale:1.05 .9;
+    transition:translate .1s var(--sink),scale .1s var(--sink)}
 </style>
 </head>
 <body>
