@@ -114,7 +114,7 @@
   .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
   .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
   .snav nav a:active{scale:1.05 .9;translate:0 1px;transition:scale .1s var(--sink),translate .1s var(--sink)}
-  .snav .langs{flex:none;margin-left:4px;margin-right:0}
+  .snav .langs{flex:none;margin-left:0;margin-right:2px}
   @media(max-width:660px){ .snav{padding:8px 12px;gap:10px;margin:-14px -14px 16px}
     .snav nav a{padding:5px 8px;font-size:13px} }
   /* —— 统一按钮手感：全站照抄 RimWorld 游戏分类键那一下 —— */
@@ -144,7 +144,7 @@
 </head>
 <body>
 <nav class="snav" id="snav" aria-label="站点导航">
-  <a class="bn" href="/">MicVChan</a>
+  <div class="langs" id="langs"><button class="lang" data-l="zh">中文</button><button class="lang" data-l="en">EN</button></div>
   <nav>
     <a href="/" data-z="首页" data-e="Home"></a>
     <a href="/posts/" data-z="文章" data-e="Writing"></a>
@@ -153,7 +153,6 @@
     <a href="/notes/" data-z="随手记" data-e="Notes"></a>
     <a href="/about/" data-z="关于" data-e="About"></a>
   </nav>
-  <div class="langs" id="langs"><button class="lang" data-l="zh">中文</button><button class="lang" data-l="en">EN</button></div>
 </nav>
 <div class="wrap">
   <div class="bar">
@@ -187,7 +186,7 @@ When upstream fixes itself this mod stands down, and disabling it restores the s
       data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
   </div>
 
-  <div class="nav"><a href="https://micvchan.github.io/rimworld/MicvChanRimTradeRoute/">← 上一个</a><span></span></div>
+  <div class="nav"><a href="https://micvchan.github.io/rimworld/MicvChanRimTradeRoute/">← 上一个</a><a href="https://micvchan.github.io/rimworld/MicvChanVisitorApparel/">下一个 →</a></div>
   <footer>RimWorld · 作者 MicVChan · 本页由脚本从模组元数据生成</footer>
 </div>
 
