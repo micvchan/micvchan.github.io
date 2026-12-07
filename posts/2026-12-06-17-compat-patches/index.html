@@ -245,6 +245,23 @@
   .navtop button:active,.nsitem:active,.tick:active{
     transform:none;translate:0 1.5px;scale:1.05 .9;
     transition:translate .1s var(--sink),scale .1s var(--sink)}
+  /* —— 触屏没有真的悬停，点一下不该留下"抬起来"的状态 —— */
+  @media (hover:none){
+    .lang:hover,.bar a:hover,.snav nav a:hover,.tops:hover,
+    .navtop button:hover,.nsitem:hover,.tick:hover{translate:0 0}
+    article .card:hover{translate:none}
+    article img:hover{scale:1;filter:none}
+  }
+  /* —— 系统里开了"减少动态效果"：只留颜色变化 —— */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+    .lang:hover,.bar a:hover,.snav nav a:hover,.tops:hover,
+    .navtop button:hover,.nsitem:hover,.tick:hover{translate:0 0}
+    article .card:hover{translate:none}
+    article img:hover{scale:1;filter:none}
+  }
+  @view-transition{navigation:auto}
 </style>
 </head>
 <body>

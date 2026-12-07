@@ -127,6 +127,19 @@
   .btn:active,.bar a:active,.nav a:active,.lang:active,.snav nav a:active{
     transform:none;translate:0 1.5px;scale:1.05 .9;
     transition:translate .1s var(--sink),scale .1s var(--sink)}
+  /* —— 触屏没有真的悬停，点一下不该留下"抬起来"的状态 —— */
+  @media (hover:none){
+    .btn:hover,.bar a:hover,.nav a:hover,.lang:hover,.snav nav a:hover{translate:0 0}
+    .cover:hover{scale:1;filter:none}
+  }
+  /* —— 系统里开了"减少动态效果"：只留颜色变化 —— */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+    .btn:hover,.bar a:hover,.nav a:hover,.lang:hover,.snav nav a:hover{translate:0 0}
+    .cover:hover{scale:1;filter:none}
+  }
+  @view-transition{navigation:auto}
 </style>
 </head>
 <body>
@@ -162,7 +175,7 @@
 
 还有按 packageId 命名空间归堆的作者清单、以及「清理未启用」——订阅中的走 Steam 退订并回读确认，本地残留只能删目录并复查。
 
-关闭或按 ESC 走原版丢弃逻辑，卸载后原版页面原样回来。</div><div class="kv"><span>最新版本 <b>0.3.0-m7</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>界面</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">An in-game mod manager that takes over the vanilla mod page wholesale.
+关闭或按 ESC 走原版丢弃逻辑，卸载后原版页面原样回来。</div><div class="kv"><span>最新版本 <b>0.3.0-m7</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-07</b></span><span>分类 <b>界面</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">An in-game mod manager that takes over the vanilla mod page wholesale.
 
 Two columns, disabled and enabled, with search by name, packageId or author — it also indexes mod names declared in each language&#x27;s About.xml.
 
@@ -172,7 +185,7 @@ Drag rows to reorder, Ctrl-click to move a block, auto-scroll at the edges; drag
 
 There is an author index grouped by packageId namespace, and a &quot;clean disabled&quot; pass that unsubscribes Workshop mods through Steam and re-reads the subscription table, while local leftovers can only be deleted and then verified.
 
-Closing or pressing ESC falls back to vanilla discard logic, and removing the mod restores the original page.</div><div class="kv"><span>Latest <b>0.3.0-m7</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Interface</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
+Closing or pressing ESC falls back to vanilla discard logic, and removing the mod restores the original page.</div><div class="kv"><span>Latest <b>0.3.0-m7</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-07</b></span><span>Category <b>Interface</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div></div>
 
   <h2 id="talkh"></h2>
   <div class="giscus">

@@ -127,6 +127,19 @@
   .btn:active,.bar a:active,.nav a:active,.lang:active,.snav nav a:active{
     transform:none;translate:0 1.5px;scale:1.05 .9;
     transition:translate .1s var(--sink),scale .1s var(--sink)}
+  /* —— 触屏没有真的悬停，点一下不该留下"抬起来"的状态 —— */
+  @media (hover:none){
+    .btn:hover,.bar a:hover,.nav a:hover,.lang:hover,.snav nav a:hover{translate:0 0}
+    .cover:hover{scale:1;filter:none}
+  }
+  /* —— 系统里开了"减少动态效果"：只留颜色变化 —— */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+    .btn:hover,.bar a:hover,.nav a:hover,.lang:hover,.snav nav a:hover{translate:0 0}
+    .cover:hover{scale:1;filter:none}
+  }
+  @view-transition{navigation:auto}
 </style>
 </head>
 <body>
@@ -174,7 +187,7 @@ When upstream fixes itself this mod stands down, and disabling it restores the s
       data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
   </div>
 
-  <div class="nav"><a href="https://micvchan.github.io/rimworld/MicvChanRimOS/">← 上一个</a><span></span></div>
+  <div class="nav"><a href="https://micvchan.github.io/rimworld/MicvChanRimTradeRoute/">← 上一个</a><span></span></div>
   <footer>RimWorld · 作者 MicVChan · 本页由脚本从模组元数据生成</footer>
 </div>
 
