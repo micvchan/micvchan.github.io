@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://micvchan.github.io/rimworld/MicvChanDebugFixStaticCtor/">
 <link rel="icon" href="https://micvchan.github.io/og.png">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="MicvChan Mods">
+<meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/rimworld/MicvChanDebugFixStaticCtor/">
 <meta property="og:title" content="Fix: Static Constructor Crash · RimWorld Mods">
 <meta property="og:description" content="专门救「补丁类静态构造就抛异常、整套补丁没挂上」的第三方模组，不改对方 dll，纯外挂。  已覆盖 No Burn Metal（modContentPack 为空直接解引用，抛 TypeInitializationException）、Vanilla Events Expanded（targetTa">
@@ -25,6 +25,7 @@
     --txt:#e6edf3; --dim:#8ba3b8; --faint:#6b8299;
     --blue:#4da3ff; --green:#48d1a4; --orange:#ffa94d; --red:#ff6b6b; --purple:#b98cff;
     --spring:cubic-bezier(.2,1.34,.35,1); --press:cubic-bezier(.34,.66,.3,1);
+    --jelly:cubic-bezier(.2,1.52,.34,1); --sink:cubic-bezier(.3,.92,.34,1);
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);line-height:1.8;font-size:16px;
@@ -40,9 +41,9 @@
   .langs{display:flex;gap:4px;flex-wrap:wrap}
   .lang{background:transparent;border:1px solid var(--line);color:var(--dim);cursor:pointer;
     padding:4px 10px;border-radius:6px;font-size:13px;font-family:inherit;
-    transition:transform .5s var(--spring),background .18s,border-color .18s,color .18s}
+    transition:translate .4s var(--jelly),scale .4s var(--jelly),background .18s,border-color .18s,color .18s}
   .lang:hover{color:var(--txt);border-color:#33506b;transform:translateY(-1.5px)}
-  .lang:active{transform:translateY(-1px) scale(.92);transition:transform .13s var(--press),background .18s,border-color .18s,color .18s}
+  .lang:active{transform:none;translate:0 1px;scale:1.06 .88;transition:translate .1s var(--sink),scale .1s var(--sink)}
   .lang.on{background:#2f7fd4;border-color:var(--blue);color:#fff;font-weight:600}
   .cover{display:block;width:100%;max-height:360px;object-fit:contain;background:#080c11;
     border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
@@ -61,9 +62,9 @@
   .acts{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 22px}
   .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;
     padding:9px 15px;border-radius:9px;border:1px solid var(--line);color:var(--dim);background:var(--card);
-    transition:transform .5s var(--spring),background .18s,border-color .18s,color .18s}
+    transition:translate .4s var(--jelly),scale .4s var(--jelly),background .18s,border-color .18s,color .18s}
   .btn:hover{color:var(--txt);border-color:#33506b;transform:translateY(-1.5px)}
-  .btn:active{transform:translateY(-1px) scale(.96);transition:transform .13s var(--press),background .18s,border-color .18s,color .18s}
+  .btn:active{transform:none;translate:0 2px;scale:1.03 .94;transition:translate .12s var(--sink),scale .12s var(--sink)}
   .btn.pri{background:#2f7fd4;border-color:#2f7fd4;color:#fff}
   .btn.pri:hover{background:#3b8ee6}
   .btn.git{color:var(--green);border-color:rgba(72,209,164,.3);background:rgba(72,209,164,.08)}
@@ -90,19 +91,21 @@
     border-bottom:1px solid rgba(255,255,255,.07)}
   .snav .bn{font-weight:700;color:var(--txt);text-decoration:none;font-size:15px;flex:none}
   .snav .bn i{color:var(--blue);font-style:normal}
-  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;flex:1 1 auto}
   .snav nav::-webkit-scrollbar{display:none}
   .snav nav a{padding:6px 10px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:13.5px;
     white-space:nowrap;transition:color .2s,background .2s}
   .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
   .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
+  .snav nav a:active{scale:1.05 .9;translate:0 1px;transition:scale .1s var(--sink),translate .1s var(--sink)}
+  .snav .langs{flex:none;margin-left:4px;margin-right:0}
   @media(max-width:660px){ .snav{padding:8px 12px;gap:10px;margin:-14px -14px 16px}
     .snav nav a{padding:5px 8px;font-size:13px} }
 </style>
 </head>
 <body>
 <nav class="snav" id="snav" aria-label="站点导航">
-  <a class="bn" href="/">MicvChan</a>
+  <a class="bn" href="/">MicVChan</a>
   <nav>
     <a href="/" data-z="首页" data-e="Home"></a>
     <a href="/posts/" data-z="文章" data-e="Writing"></a>
@@ -111,11 +114,11 @@
     <a href="/notes/" data-z="随手记" data-e="Notes"></a>
     <a href="/about/" data-z="关于" data-e="About"></a>
   </nav>
+  <div class="langs" id="langs"><button class="lang" data-l="zh">中文</button><button class="lang" data-l="en">EN</button></div>
 </nav>
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/">← 全部模组</a>
-    <div class="langs" id="langs"><button class="lang" data-l="zh">中文</button><button class="lang" data-l="en">EN</button></div>
   </div>
 
   <div class="cover ph">修</div>
@@ -150,7 +153,7 @@ It steps aside once upstream fixes itself.</div><div class="kv"><span>Latest <b>
   </div>
 
   <div class="nav"><a href="https://micvchan.github.io/rimworld/MicvChanDebugFixGiddyUp/">← 上一个</a><a href="https://micvchan.github.io/rimworld/MicvChanLoadGuard/">下一个 →</a></div>
-  <footer>RimWorld · 作者 micvchan · 本页由脚本从模组元数据生成</footer>
+  <footer>RimWorld · 作者 MicVChan · 本页由脚本从模组元数据生成</footer>
 </div>
 
 <script>

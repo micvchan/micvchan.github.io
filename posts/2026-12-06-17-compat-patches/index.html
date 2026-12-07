@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1.7 更新后崩了四个地方，我写了四个补丁 · MicvChan</title>
+<title>1.7 更新后崩了四个地方，我写了四个补丁 · MicVChan</title>
 <meta name="description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。">
 <link rel="canonical" href="https://micvchan.github.io/posts/2026-12-06-17-compat-patches/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="MicvChan Mods">
+<meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/posts/2026-12-06-17-compat-patches/">
-<meta property="og:title" content="1.7 更新后崩了四个地方，我写了四个补丁 · MicvChan">
+<meta property="og:title" content="1.7 更新后崩了四个地方，我写了四个补丁 · MicVChan">
 <meta property="og:description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1.7 更新后崩了四个地方，我写了四个补丁 · MicvChan">
+<meta name="twitter:title" content="1.7 更新后崩了四个地方，我写了四个补丁 · MicVChan">
 <meta name="twitter:description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <link rel="alternate" hreflang="zh-CN" href="https://micvchan.github.io/posts/2026-12-06-17-compat-patches/">
@@ -21,7 +21,8 @@
 <style>
   :root{--bg:#0d151d;--card:#16212b;--line:#25384a;--txt:#e6edf3;--dim:#8ba3b8;--faint:#6b8299;
     --blue:#4da3ff;--green:#48d1a4;--orange:#ffa94d;--purple:#b98cff;
-    --spring:cubic-bezier(.2,1.34,.35,1);--press:cubic-bezier(.34,.66,.3,1);--spring-soft:cubic-bezier(.22,1.16,.36,1)}
+    --spring:cubic-bezier(.2,1.34,.35,1);--press:cubic-bezier(.34,.66,.3,1);--spring-soft:cubic-bezier(.22,1.16,.36,1);
+    --jelly:cubic-bezier(.2,1.52,.34,1);--sink:cubic-bezier(.3,.92,.34,1)}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);line-height:1.85;font-size:16.5px;
     font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -33,11 +34,11 @@
   .bar a:hover{transform:translateX(-2px)}
   .bar a:active{transform:translateX(-2px) scale(.94);transition:transform .13s var(--press),opacity .2s}
   .langs{display:flex;gap:4px;flex-wrap:wrap}
-  .lang{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer;
+  .lang{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer;transition:translate .4s var(--jelly),scale .4s var(--jelly);
     background:transparent;border:1px solid var(--line);color:var(--dim);
     transition:transform .5s var(--spring),background .18s,border-color .18s,color .18s}
   .lang:hover{border-color:#3d5a75;color:var(--txt);transform:translateY(-1.5px)}
-  .lang:active{transform:translateY(-1px) scale(.92);transition:transform .13s var(--press),background .18s,border-color .18s,color .18s}
+  .lang:active{transform:none;translate:0 1px;scale:1.06 .88;transition:translate .1s var(--sink),scale .1s var(--sink)}
   .lang.on{background:#2f7fd4;border-color:#2f7fd4;color:#fff;font-weight:600}
   .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-bottom:10px;align-items:center}
   .col{background:rgba(77,163,255,.14);color:var(--blue);padding:3px 10px;border-radius:99px;font-weight:600}
@@ -73,10 +74,13 @@
     transition:transform .3s var(--spring),border-color .2s,color .2s;display:inline}
   article a:hover{color:#7dbcff;border-bottom-color:#7dbcff}
   article a:active{transform:translateY(1px);transition:transform .13s var(--press),border-color .2s,color .2s}
-  article .card{transition:transform .16s ease-out,translate .52s var(--spring),scale .52s var(--spring),border-color .22s,box-shadow .34s}
-  article .card:hover{translate:0 -4px;border-color:rgba(255,255,255,.14)}
-  article .card:active{translate:0 -1px;scale:.974 .964;
-    transition:transform .16s ease-out,translate .13s var(--press),scale .13s var(--press),border-color .22s,box-shadow .34s}
+  article .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px -24px rgba(0,0,0,.9);
+    transition:translate .5s var(--jelly),scale .46s var(--jelly),border-color .22s,box-shadow .34s}
+  article .card:hover{translate:0 -4px;border-color:rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px -24px rgba(0,0,0,.95)}
+  article .card:active{translate:0 2px;scale:1.012 .95;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.32),0 3px 8px -6px rgba(0,0,0,.95);
+    transition:translate .13s var(--sink),scale .13s var(--sink),border-color .22s,box-shadow .16s ease-out}
   article img{max-width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 16px}
   .giscus{border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(255,255,255,.045);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 12px;margin-top:26px}
@@ -201,20 +205,21 @@
     border-bottom:1px solid rgba(255,255,255,.07)}
   .snav .bn{font-weight:700;color:var(--txt);text-decoration:none;font-size:15px;flex:none}
   .snav .bn i{color:var(--blue);font-style:normal}
-  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;flex:1 1 auto}
   .snav nav::-webkit-scrollbar{display:none}
   .snav nav a{padding:6px 10px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:13.5px;
     white-space:nowrap;transition:color .2s,background .2s,scale .2s var(--press)}
   .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
   .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
-  .snav nav a:active{scale:.95}
+  .snav nav a:active{scale:1.05 .9;translate:0 1px;transition:scale .1s var(--sink),translate .1s var(--sink)}
+  .snav .langs{flex:none;margin-left:4px;margin-right:0}
   @media(max-width:660px){ .snav{padding:8px 12px;gap:10px} .snav nav a{padding:5px 8px;font-size:13px} }
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="snav" id="snav" aria-label="站点导航">
-  <a class="bn" href="/">MicvChan</a>
+  <a class="bn" href="/">MicVChan</a>
   <nav>
     <a href="/" data-z="首页" data-e="Home"></a>
     <a href="/posts/" class="on" data-z="文章" data-e="Writing"></a>
@@ -223,11 +228,11 @@
     <a href="/notes/" data-z="随手记" data-e="Notes"></a>
     <a href="/about/" data-z="关于" data-e="About"></a>
   </nav>
+  <span class="langs" id="langs"></span>
 </nav>
 <div class="wrap">
   <div class="bar">
     <span><a href="https://micvchan.github.io/" id="bl-home">←</a> · <a href="https://micvchan.github.io/posts/" id="bl-all">←</a></span>
-    <span class="langs" id="langs"></span>
   </div>
   <div class="navtop" id="navtop" hidden>
     <button type="button" id="navbtn"><span class="lbl" id="navlbl"></span><span id="navnow"></span><b class="chev">⌄</b></button>
@@ -285,7 +290,7 @@
       data-emit-metadata="0" data-input-position="bottom" data-theme="dark_dimmed"
       data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
   </div>
-  <footer>micvchan · <span id="ft-gen"></span></footer>
+  <footer>MicVChan · <span id="ft-gen"></span></footer>
 </div>
 <div class="navrail" id="navrail" aria-hidden="true"></div>
 <div class="navcard" id="navcard" role="tooltip"></div>
@@ -302,7 +307,7 @@
 </button>
 <script>
 const NAV = {"zh": [{"id": "s-zh-1", "t": "text", "x": "RimWorld 1.7 上线之后，我自己的存档连着踩了四次错，每次的根因都不一样。这篇把四个补丁的来龙去脉写清…", "w": 86}, {"id": "s-zh-2", "t": "head", "x": "SameOrSubclassOf 收到空 Type", "w": 46}, {"id": "s-zh-3", "t": "text", "x": "1.7 生成起始方案的时候，会遍历所有 def 去调 GenTypes.SameOrSubclassOf。只要有…", "w": 86}, {"id": "s-zh-4", "t": "text", "x": "修法不碰别人任何文件，只在 Harmony 里挡一层：收到空 Type 时返回 false。另外把 modCon…", "w": 86}, {"id": "s-zh-5", "t": "head", "x": "补丁类静态构造抛异常，整套补丁静默失效", "w": 46}, {"id": "s-zh-6", "t": "text", "x": "这个最阴。第三方模组的补丁类静态构造里抛了 TypeInitializationException，Harmon…", "w": 86}, {"id": "s-zh-7", "t": "text", "x": "现在已知会踩的三个：No Burn Metal（modContentPack 为空直接解引用）、Vanilla …", "w": 86}, {"id": "s-zh-8", "t": "head", "x": "Giddy-Up 每次启动刷 44 条", "w": 46}, {"id": "s-zh-9", "t": "text", "x": "有模组留下 race 为空的 PawnKindDef，而 BiomeDef.CommonalityOfAnima…", "w": 86}, {"id": "s-zh-10", "t": "text", "x": "补丁把这类定义当作「不产该动物」跳过，同时把 defName 写进日志——哪天作者修了，我能从日志里确认是哪一个…", "w": 86}, {"id": "s-zh-11", "t": "head", "x": "载入地图时的空引用弹窗", "w": 46}, {"id": "s-zh-12", "t": "text", "x": "FlushPendingStart 会把 Root_Play_Start 跑两次，两次都往长事件队列排同一个载入…", "w": 86}, {"id": "s-zh-13", "t": "text", "x": "修法是把重复排队的回调认出来并丢掉，不拦第一次。", "w": 86}, {"id": "s-zh-14", "t": "head", "x": "一句总结", "w": 46}, {"id": "s-zh-15", "t": "text", "x": "四个补丁共用一条原则，只在系统边界挡，不改别人的 dll，不改存档结构。停用任何一个，游戏立刻回到原版行为。", "w": 86}, {"id": "s-zh-16", "t": "text", "x": "后续这几个补丁会单独开页写细节，也会把日志里的判定逻辑贴出来。有想细看的，在下面留言。", "w": 86}], "en": [{"id": "s-en-1", "t": "text", "x": "After RimWorld 1.7 landed, my own saves hit four differe…", "w": 86}, {"id": "s-en-2", "t": "head", "x": "SameOrSubclassOf receiving a null Type", "w": 46}, {"id": "s-en-3", "t": "text", "x": "When 1.7 generates the starting scenario it walks every …", "w": 86}, {"id": "s-en-4", "t": "text", "x": "The fix touches no one else&#x27;s files — it just puts …", "w": 86}, {"id": "s-en-5", "t": "head", "x": "A static constructor in a patch class throwing, the enti…", "w": 46}, {"id": "s-en-6", "t": "text", "x": "This one is the nastiest. A third-party mod&#x27;s patch…", "w": 86}, {"id": "s-en-7", "t": "text", "x": "Three known offenders: No Burn Metal (dereferences an em…", "w": 86}, {"id": "s-en-8", "t": "head", "x": "Giddy-Up printing 44 lines on every launch", "w": 46}, {"id": "s-en-9", "t": "text", "x": "Some mod leaves PawnKindDefs with an empty race, and Bio…", "w": 86}, {"id": "s-en-10", "t": "text", "x": "The patch treats those defs as &quot;this animal doesn&#…", "w": 86}, {"id": "s-en-11", "t": "head", "x": "A null-reference popup on map load", "w": 46}, {"id": "s-en-12", "t": "text", "x": "FlushPendingStart runs Root_Play_Start twice, and both r…", "w": 86}, {"id": "s-en-13", "t": "text", "x": "The fix identifies the duplicate enqueue and drops it, w…", "w": 86}, {"id": "s-en-14", "t": "head", "x": "The one-line summary", "w": 46}, {"id": "s-en-15", "t": "text", "x": "All four patches share a single rule: guard at the syste…", "w": 86}, {"id": "s-en-16", "t": "text", "x": "Each patch will get its own page with the details later,…", "w": 86}]};
-const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成", "nav": {"head": "小标题", "code": "代码", "warn": "警示", "text": "正文", "open": "本篇导航"}}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script", "nav": {"head": "Heading", "code": "Code", "warn": "Warning", "text": "Text", "open": "On this page"}}};
+const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / MicVChan", "helper": "AI 君 · MicVChan", "edit": "AI 君 · MicVChan", "ai": "AI 君 · MicVChan"}, "gen": "本页由脚本从 Markdown 生成", "nav": {"head": "小标题", "code": "代码", "warn": "警示", "text": "正文", "open": "本篇导航"}}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By MicVChan", "helper": "AI 君 · MicVChan", "edit": "AI 君 · MicVChan", "ai": "AI 君 · MicVChan"}, "gen": "Generated from Markdown by script", "nav": {"head": "Heading", "code": "Code", "warn": "Warning", "text": "Text", "open": "On this page"}}};
 const HAS = ["zh", "en"];
 const NET = {"zh": "网络提示：评论走 GitHub。中国大陆不开加速器时页面能打开但偏慢，评论框能显示，点「使用 GitHub 登录」会跳到打不开的 github.com。要留言先开加速器。", "en": "Heads-up: comments run on GitHub. From mainland China without an accelerator the page loads slowly and signing in bounces to github.com, which may not open. Turn the accelerator on before commenting."};
 const LOCALE = {"zh": "zh-CN", "en": "en"};

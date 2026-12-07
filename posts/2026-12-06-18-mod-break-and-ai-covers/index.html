@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicvChan</title>
+<title>1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicVChan</title>
 <meta name="description" content="我把 1.6 的模组自己改到 1.7 私下用，边改边打补丁。同一周，Steam 和贴吧都在清盗模重传的毒模组，封面还换成了 AI 图。">
 <link rel="canonical" href="https://micvchan.github.io/posts/2026-12-06-18-mod-break-and-ai-covers/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="MicvChan Mods">
+<meta property="og:site_name" content="MicVChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/posts/2026-12-06-18-mod-break-and-ai-covers/">
-<meta property="og:title" content="1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicvChan">
+<meta property="og:title" content="1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicVChan">
 <meta property="og:description" content="我把 1.6 的模组自己改到 1.7 私下用，边改边打补丁。同一周，Steam 和贴吧都在清盗模重传的毒模组，封面还换成了 AI 图。">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicvChan">
+<meta name="twitter:title" content="1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicVChan">
 <meta name="twitter:description" content="我把 1.6 的模组自己改到 1.7 私下用，边改边打补丁。同一周，Steam 和贴吧都在清盗模重传的毒模组，封面还换成了 AI 图。">
 <meta name="twitter:image" content="https://micvchan.github.io/og.png">
 <link rel="alternate" hreflang="zh-CN" href="https://micvchan.github.io/posts/2026-12-06-18-mod-break-and-ai-covers/">
@@ -21,7 +21,8 @@
 <style>
   :root{--bg:#0d151d;--card:#16212b;--line:#25384a;--txt:#e6edf3;--dim:#8ba3b8;--faint:#6b8299;
     --blue:#4da3ff;--green:#48d1a4;--orange:#ffa94d;--purple:#b98cff;
-    --spring:cubic-bezier(.2,1.34,.35,1);--press:cubic-bezier(.34,.66,.3,1);--spring-soft:cubic-bezier(.22,1.16,.36,1)}
+    --spring:cubic-bezier(.2,1.34,.35,1);--press:cubic-bezier(.34,.66,.3,1);--spring-soft:cubic-bezier(.22,1.16,.36,1);
+    --jelly:cubic-bezier(.2,1.52,.34,1);--sink:cubic-bezier(.3,.92,.34,1)}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);line-height:1.85;font-size:16.5px;
     font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -33,11 +34,11 @@
   .bar a:hover{transform:translateX(-2px)}
   .bar a:active{transform:translateX(-2px) scale(.94);transition:transform .13s var(--press),opacity .2s}
   .langs{display:flex;gap:4px;flex-wrap:wrap}
-  .lang{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer;
+  .lang{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer;transition:translate .4s var(--jelly),scale .4s var(--jelly);
     background:transparent;border:1px solid var(--line);color:var(--dim);
     transition:transform .5s var(--spring),background .18s,border-color .18s,color .18s}
   .lang:hover{border-color:#3d5a75;color:var(--txt);transform:translateY(-1.5px)}
-  .lang:active{transform:translateY(-1px) scale(.92);transition:transform .13s var(--press),background .18s,border-color .18s,color .18s}
+  .lang:active{transform:none;translate:0 1px;scale:1.06 .88;transition:translate .1s var(--sink),scale .1s var(--sink)}
   .lang.on{background:#2f7fd4;border-color:#2f7fd4;color:#fff;font-weight:600}
   .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-bottom:10px;align-items:center}
   .col{background:rgba(77,163,255,.14);color:var(--blue);padding:3px 10px;border-radius:99px;font-weight:600}
@@ -73,10 +74,13 @@
     transition:transform .3s var(--spring),border-color .2s,color .2s;display:inline}
   article a:hover{color:#7dbcff;border-bottom-color:#7dbcff}
   article a:active{transform:translateY(1px);transition:transform .13s var(--press),border-color .2s,color .2s}
-  article .card{transition:transform .16s ease-out,translate .52s var(--spring),scale .52s var(--spring),border-color .22s,box-shadow .34s}
-  article .card:hover{translate:0 -4px;border-color:rgba(255,255,255,.14)}
-  article .card:active{translate:0 -1px;scale:.974 .964;
-    transition:transform .16s ease-out,translate .13s var(--press),scale .13s var(--press),border-color .22s,box-shadow .34s}
+  article .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px -24px rgba(0,0,0,.9);
+    transition:translate .5s var(--jelly),scale .46s var(--jelly),border-color .22s,box-shadow .34s}
+  article .card:hover{translate:0 -4px;border-color:rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px -24px rgba(0,0,0,.95)}
+  article .card:active{translate:0 2px;scale:1.012 .95;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.32),0 3px 8px -6px rgba(0,0,0,.95);
+    transition:translate .13s var(--sink),scale .13s var(--sink),border-color .22s,box-shadow .16s ease-out}
   article img{max-width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 16px}
   .giscus{border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(255,255,255,.045);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 12px;margin-top:26px}
@@ -201,20 +205,21 @@
     border-bottom:1px solid rgba(255,255,255,.07)}
   .snav .bn{font-weight:700;color:var(--txt);text-decoration:none;font-size:15px;flex:none}
   .snav .bn i{color:var(--blue);font-style:normal}
-  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;flex:1 1 auto}
   .snav nav::-webkit-scrollbar{display:none}
   .snav nav a{padding:6px 10px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:13.5px;
     white-space:nowrap;transition:color .2s,background .2s,scale .2s var(--press)}
   .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
   .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
-  .snav nav a:active{scale:.95}
+  .snav nav a:active{scale:1.05 .9;translate:0 1px;transition:scale .1s var(--sink),translate .1s var(--sink)}
+  .snav .langs{flex:none;margin-left:4px;margin-right:0}
   @media(max-width:660px){ .snav{padding:8px 12px;gap:10px} .snav nav a{padding:5px 8px;font-size:13px} }
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="snav" id="snav" aria-label="站点导航">
-  <a class="bn" href="/">MicvChan</a>
+  <a class="bn" href="/">MicVChan</a>
   <nav>
     <a href="/" data-z="首页" data-e="Home"></a>
     <a href="/posts/" class="on" data-z="文章" data-e="Writing"></a>
@@ -223,11 +228,11 @@
     <a href="/notes/" data-z="随手记" data-e="Notes"></a>
     <a href="/about/" data-z="关于" data-e="About"></a>
   </nav>
+  <span class="langs" id="langs"></span>
 </nav>
 <div class="wrap">
   <div class="bar">
     <span><a href="https://micvchan.github.io/" id="bl-home">←</a> · <a href="https://micvchan.github.io/posts/" id="bl-all">←</a></span>
-    <span class="langs" id="langs"></span>
   </div>
   <div class="navtop" id="navtop" hidden>
     <button type="button" id="navbtn"><span class="lbl" id="navlbl"></span><span id="navnow"></span><b class="chev">⌄</b></button>
@@ -333,7 +338,7 @@ loads before the real one (3.0)
       data-emit-metadata="0" data-input-position="bottom" data-theme="dark_dimmed"
       data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
   </div>
-  <footer>micvchan · <span id="ft-gen"></span></footer>
+  <footer>MicVChan · <span id="ft-gen"></span></footer>
 </div>
 <div class="navrail" id="navrail" aria-hidden="true"></div>
 <div class="navcard" id="navcard" role="tooltip"></div>
@@ -350,7 +355,7 @@ loads before the real one (3.0)
 </button>
 <script>
 const NAV = {"zh": [{"id": "s-zh-1", "t": "head", "x": "我先自己动的手", "w": 46}, {"id": "s-zh-2", "t": "text", "x": "1.7 还在测试版的时候我就开始改了。我没看什么公告，就是想先享受一下新引擎的流畅。把 1.6 的模组改成 1.…", "w": 86}, {"id": "s-zh-3", "t": "text", "x": "我知道肯定会出问题，新引擎怎么可能一点事没有。真改起来也确实是，有些模组要重新写，有些改一点点就行。要不是有 A…", "w": 86}, {"id": "s-zh-4", "t": "head", "x": "为什么只打补丁，不改人家本体", "w": 46}, {"id": "s-zh-5", "t": "text", "x": "我不希望去冒犯别人，直接改人家模组的本体。补丁比较安全，他们更新了也不会影响我改过的份。有几种模组是从零开始重做…", "w": 86}, {"id": "s-zh-6", "t": "warn", "x": "红字原文，取自 Player.log", "w": 223}, {"id": "s-zh-7", "t": "text", "x": "第一行是最难受的那种。补丁没挂上，对应的功能就是缺的，玩家看到的不是崩溃，是「这功能怎么没了」。", "w": 86}, {"id": "s-zh-8", "t": "head", "x": "公告说绝大多数不用改，可我这边还是断了", "w": 46}, {"id": "s-zh-9", "t": "text", "x": "官方的原话是绝大多数 mod 在 1.7 上不用作者做任何改动，有些显示黄色只是版本号变了。这话是对整体说的，不…", "w": 86}, {"id": "s-zh-10", "t": "text", "x": "Steam 上现在最热的一条争论就是《40 of my 98 mods broke after 1.7 upda…", "w": 86}, {"id": "s-zh-11", "t": "text", "x": "再说个具体的。Prepatcher 的留言区有人说，1.7 已经自带 prepatcher 的功能了，这个旧 m…", "w": 86}, {"id": "s-zh-12", "t": "code", "x": "Steam 讨论区的原话", "w": 175}, {"id": "s-zh-13", "t": "text", "x": "我自己的修法是不动人家逻辑，只给空值兜底。", "w": 86}, {"id": "s-zh-14", "t": "code", "x": "取自 MicvChanDebugFixStaticCtor 的 DefRepair", "w": 206}, {"id": "s-zh-15", "t": "text", "x": "modContentPack 这个字段本来就是 public，原版自己都在判空，可有的模组直接解引用，静态构造那…", "w": 86}, {"id": "s-zh-16", "t": "head", "x": "毒模组和 AI 封面", "w": 46}, {"id": "s-zh-17", "t": "text", "x": "Steam 讨论区有一条置顶《PSA regarding malicious mods》。里面说有人反复注册新号…", "w": 86}, {"id": "s-zh-18", "t": "text", "x": "贴吧那边是另一面。rimworld吧 的置顶就是《工坊含毒MOD避雷收集站》，让吧友把封面、工坊 id、mod …", "w": 86}, {"id": "s-zh-19", "t": "text", "x": "这些只是嫌疑特征，不是证据。Steam 那条公告自己也写了不代表百分之百，别拿这个去骚扰正常的新作者。", "w": 86}, {"id": "s-zh-20", "t": "head", "x": "安不安全，看结构就够了", "w": 46}, {"id": "s-zh-21", "t": "text", "x": "我才刚开始上传模组，目前还没被谁注意到。搬的人盯的是热门模组，暂时轮不到我。工坊里同名的 mod 我觉得正常，有…", "w": 86}, {"id": "s-zh-22", "t": "text", "x": "安不安全看结构就行。我把源码直接打包在模组里，谁都能翻，看我有没有乱塞东西。做坏事的人也不会承认自己做坏事。比起…", "w": 86}, {"id": "s-zh-23", "t": "head", "x": "封面我自己截", "w": 46}, {"id": "s-zh-24", "t": "text", "x": "我不会画画，也不会用 Photoshop 这类软件。我直接截游戏画面，把对应功能展示出来，比画一张省事。AI 做…", "w": 86}, {"id": "s-zh-25", "t": "text", "x": "正经作者的封面要不就是自己截的，要不就是用修图软件画或是做出来，可对照的。他们那些病毒佬的封面是生成出来的，跟内…", "w": 86}, {"id": "s-zh-26", "t": "head", "x": "自己能做的自查", "w": 46}, {"id": "s-zh-27", "t": "text", "x": "下载之前先看来源，是原来那个作者发的，还是写着重传版、重写版。再看账号，病毒佬通常用的账号是刚注册、等级 0、资…", "w": 86}, {"id": "s-zh-28", "t": "text", "x": "实在拿不准就看作者有没有把源码摊开。源码在，结构清清楚楚，你至少能自己判断。", "w": 86}], "en": [{"id": "s-en-1", "t": "head", "x": "I started on my own first", "w": 46}, {"id": "s-en-2", "t": "text", "x": "I began while 1.7 was still on the beta branch. Not beca…", "w": 86}, {"id": "s-en-3", "t": "text", "x": "I knew it would break somewhere. A new engine does not c…", "w": 86}, {"id": "s-en-4", "t": "head", "x": "Patches only, other people's mods stay untouched", "w": 46}, {"id": "s-en-5", "t": "text", "x": "I do not want to step on anyone, editing another author&…", "w": 86}, {"id": "s-en-6", "t": "warn", "x": "Red error text, from Player.log", "w": 223}, {"id": "s-en-7", "t": "text", "x": "The first line is the nasty kind. The patch never applie…", "w": 86}, {"id": "s-en-8", "t": "head", "x": "The announcement says almost nothing needs changing, min…", "w": 46}, {"id": "s-en-9", "t": "text", "x": "The official wording is that the vast majority of mods w…", "w": 86}, {"id": "s-en-10", "t": "text", "x": "The hottest argument on Steam right now is &quot;40 of m…", "w": 86}, {"id": "s-en-11", "t": "text", "x": "A concrete one. In the comments under Prepatcher, someon…", "w": 86}, {"id": "s-en-12", "t": "code", "x": "Steam comment, verbatim", "w": 175}, {"id": "s-en-13", "t": "text", "x": "My own fix does not touch their logic, it only fills in …", "w": 86}, {"id": "s-en-14", "t": "code", "x": "From DefRepair in MicvChanDebugFixStaticCtor", "w": 206}, {"id": "s-en-15", "t": "text", "x": "modContentPack is a public field and vanilla checks it f…", "w": 86}, {"id": "s-en-16", "t": "head", "x": "Malware mods and AI covers", "w": 46}, {"id": "s-en-17", "t": "text", "x": "There is a pinned thread on Steam called &quot;PSA regar…", "w": 86}, {"id": "s-en-18", "t": "text", "x": "Tieba is the other half. The pinned thread in rimworld吧 …", "w": 86}, {"id": "s-en-19", "t": "text", "x": "These are suspicion signals, not evidence. Steam&#x27;s …", "w": 86}, {"id": "s-en-20", "t": "head", "x": "Safety is in the structure", "w": 46}, {"id": "s-en-21", "t": "text", "x": "I only started uploading recently, nobody has noticed me…", "w": 86}, {"id": "s-en-22", "t": "text", "x": "Structure is enough to judge. I ship the source inside t…", "w": 86}, {"id": "s-en-23", "t": "head", "x": "I take my own covers", "w": 46}, {"id": "s-en-24", "t": "text", "x": "I cannot draw, and I do not use Photoshop or anything li…", "w": 86}, {"id": "s-en-25", "t": "text", "x": "Serious authors either screenshot their own game or draw…", "w": 86}, {"id": "s-en-26", "t": "head", "x": "What you can check yourself", "w": 46}, {"id": "s-en-27", "t": "text", "x": "Before downloading, look at the source. Is it the origin…", "w": 86}, {"id": "s-en-28", "t": "text", "x": "If you still cannot tell, check whether the author lays …", "w": 86}]};
-const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成", "nav": {"head": "小标题", "code": "代码", "warn": "警示", "text": "正文", "open": "本篇导航"}}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script", "nav": {"head": "Heading", "code": "Code", "warn": "Warning", "text": "Text", "open": "On this page"}}};
+const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / MicVChan", "helper": "AI 君 · MicVChan", "edit": "AI 君 · MicVChan", "ai": "AI 君 · MicVChan"}, "gen": "本页由脚本从 Markdown 生成", "nav": {"head": "小标题", "code": "代码", "warn": "警示", "text": "正文", "open": "本篇导航"}}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By MicVChan", "helper": "AI 君 · MicVChan", "edit": "AI 君 · MicVChan", "ai": "AI 君 · MicVChan"}, "gen": "Generated from Markdown by script", "nav": {"head": "Heading", "code": "Code", "warn": "Warning", "text": "Text", "open": "On this page"}}};
 const HAS = ["zh", "en"];
 const NET = {"zh": "网络提示：评论走 GitHub。中国大陆不开加速器时页面能打开但偏慢，评论框能显示，点「使用 GitHub 登录」会跳到打不开的 github.com。要留言先开加速器。", "en": "Heads-up: comments run on GitHub. From mainland China without an accelerator the page loads slowly and signing in bounces to github.com, which may not open. Turn the accelerator on before commenting."};
 const LOCALE = {"zh": "zh-CN", "en": "en"};

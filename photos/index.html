@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>相册 · MicvChan</title>
+<title>相册 · MicVChan</title>
 <meta name="description" content="截图、桌面与随手拍。">
 <link rel="canonical" href="https://micvchan.github.io/photos/">
 <link rel="icon" href="/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://micvchan.github.io/photos/">
-<meta property="og:title" content="相册 · MicvChan">
+<meta property="og:title" content="相册 · MicVChan">
 <meta property="og:description" content="截图、桌面与随手拍。">
 <meta property="og:image" content="https://micvchan.github.io/og.png">
 <style>
@@ -17,6 +17,7 @@
     --bg:#0d151d; --txt:#e6edf3; --dim:#8ba3b8; --faint:#6b8299;
     --blue:#4da3ff; --green:#48d1a4; --line:#25384a; --glass:rgba(255,255,255,.045);
     --spring:cubic-bezier(.2,1.34,.35,1); --press:cubic-bezier(.34,.66,.3,1);
+    --jelly:cubic-bezier(.2,1.52,.34,1); --sink:cubic-bezier(.3,.92,.34,1);
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -32,19 +33,19 @@
     background:rgba(13,21,29,.74);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.07)}
   .snav .bn{font-weight:700;color:var(--txt);text-decoration:none;font-size:15px;flex:none}
   .snav .bn i{color:var(--blue);font-style:normal}
-  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;flex:1 1 auto}
   .snav nav::-webkit-scrollbar{display:none}
   .snav nav a{padding:6px 10px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:13.5px;
     white-space:nowrap;transition:color .2s,background .2s,scale .2s var(--press)}
   .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
   .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
-  .snav nav a:active{scale:.95}
+  .snav nav a:active{scale:1.05 .9;translate:0 1px;transition:scale .1s var(--sink),translate .1s var(--sink)}
   .lgbox{display:flex;gap:2px;flex:none;margin-left:4px}
   .lg{padding:5px 9px;border-radius:8px;border:1px solid transparent;background:none;color:var(--faint);
     font:inherit;font-size:12.5px;cursor:pointer;transition:color .2s,border-color .2s,scale .2s var(--press)}
   .lg:hover{color:var(--txt)}
   .lg.on{color:var(--txt);border-color:var(--line);background:var(--glass)}
-  .lg:active{scale:.94}
+  .lg:active{translate:0 1px;scale:1.06 .88;transition:translate .1s var(--sink),scale .1s var(--sink)}
   .wrap{max-width:760px;margin:0 auto;padding:34px 20px 80px}
   h1{font-size:28px;margin:0 0 18px;letter-spacing:.3px}
   h2{font-size:19px;margin:26px 0 10px}
@@ -55,9 +56,10 @@
   .links{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
   .links a{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
     color:var(--txt);text-decoration:none;font-size:13.5px;
-    transition:border-color .2s,translate .25s var(--spring),scale .13s var(--press)}
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 18px -18px rgba(0,0,0,.8);
+    transition:border-color .2s,translate .42s var(--jelly),scale .42s var(--jelly),box-shadow .3s}
   .links a:hover{border-color:rgba(77,163,255,.5);translate:0 -2px}
-  .links a:active{scale:.96}
+  .links a:active{translate:0 2px;scale:1.04 .93;box-shadow:inset 0 2px 6px rgba(0,0,0,.3),0 2px 6px -6px rgba(0,0,0,.9);transition:translate .12s var(--sink),scale .12s var(--sink)}
   .now{display:flex;gap:9px;align-items:baseline;color:var(--faint);font-size:13.5px;margin:6px 0 0}
   .now b{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;
     box-shadow:0 0 0 3px rgba(72,209,164,.16);translate:0 -1px}
@@ -68,9 +70,10 @@
   .pgrid{columns:4;column-gap:8px;margin-top:18px}
   .pgrid a{position:relative;display:block;margin:0 0 8px;border-radius:12px;overflow:hidden;
     border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:zoom-in;
-    break-inside:avoid;transition:translate .25s var(--spring),scale .13s var(--press),border-color .2s}
+    box-shadow:0 10px 22px -20px rgba(0,0,0,.8);
+    break-inside:avoid;transition:translate .42s var(--jelly),scale .42s var(--jelly),border-color .2s,box-shadow .3s}
   .pgrid a:hover{translate:0 -2px;border-color:rgba(77,163,255,.45)}
-  .pgrid a:active{scale:.97}
+  .pgrid a:active{translate:0 2px;scale:1.02 .95;box-shadow:inset 0 2px 8px rgba(0,0,0,.35);transition:translate .12s var(--sink),scale .12s var(--sink)}
   .pgrid img{width:100%;height:auto;display:block}
   .pview{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;
     justify-content:center;gap:12px;padding:24px;background:rgba(6,10,14,.9);
@@ -91,13 +94,13 @@
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav class="snav" id="snav" aria-label="站点导航"><a class="bn" href="/">MicvChan</a><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/#grid" data-z="模组" data-e="Mods"></a><a href="/photos/" class="on" data-z="相册" data-e="Photos"></a><a href="/notes/" data-z="随手记" data-e="Notes"></a><a href="/about/" data-z="关于" data-e="About"></a></nav><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span></nav>
+<nav class="snav" id="snav" aria-label="站点导航"><a class="bn" href="/">MicVChan</a><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/#grid" data-z="模组" data-e="Mods"></a><a href="/photos/" class="on" data-z="相册" data-e="Photos"></a><a href="/notes/" data-z="随手记" data-e="Notes"></a><a href="/about/" data-z="关于" data-e="About"></a></nav><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span></nav>
 <div class="wrap">
 <h1><span class="z">相册</span><span class="e">Photos</span></h1>
 <p class="z">截图、桌面、随手拍。点开看大图。</p><p class="e">Screenshots, desktops, whatever. Click to enlarge.</p>
 <p class="z">相册还空着，图丢进 内容\相册 就会出来。</p><p class="e">The album is empty for now.</p>
 <div class="pview" id="pv" hidden><img id="pvi" alt=""><p><span class="cz z"></span><span class="ce e"></span></p></div>
-<footer>micvchan · <a href="/"><span class="z">看板</span><span class="e">Home</span></a> /
+<footer>MicVChan · <a href="/"><span class="z">看板</span><span class="e">Home</span></a> /
   <a href="/posts/"><span class="z">文章</span><span class="e">Writing</span></a> /
   <a href="/photos/"><span class="z">相册</span><span class="e">Photos</span></a> /
   <a href="/notes/"><span class="z">随手记</span><span class="e">Notes</span></a> /
