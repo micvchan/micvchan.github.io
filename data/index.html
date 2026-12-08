@@ -118,6 +118,20 @@
   table.dt td.nx{color:var(--faint);text-align:center}
   .bad{color:var(--orange);font-size:13px}
   .ok{color:var(--green);font-size:13px}
+  /* —— 安装页：可折叠的包内清单 —— */
+  .pks{margin:6px 0 18px}
+  details.pk{border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:0 12px;margin:0 0 10px;
+    background:var(--glass);transition:border-color .2s}
+  details.pk[open]{border-color:rgba(77,163,255,.35)}
+  details.pk summary{cursor:pointer;padding:11px 0;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  details.pk summary::-webkit-details-marker{display:none}
+  details.pk summary b{font-size:14.5px}
+  details.pk summary::before{content:"+";color:var(--blue);font-family:Consolas,monospace;font-size:13px}
+  details.pk[open] summary::before{content:"−"}
+  table.dt td.hash{font-size:11.2px;white-space:normal;word-break:break-all;color:#9fb4c7}
+  pre.code{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:9px;
+    padding:11px 13px;overflow-x:auto;font-family:Consolas,monospace;font-size:12.5px;color:#c9d8e5}
+  ol li{margin:0 0 9px}
   footer a{color:var(--faint)}
   .z,.e{display:none}
   html[lang^="zh"] .z{display:revert}
@@ -173,7 +187,7 @@
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav class="snav" id="snav" aria-label="站点导航"><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/#grid" data-z="模组" data-e="Mods"></a><a href="/photos/" data-z="相册" data-e="Photos"></a><a href="/notes/" data-z="随手记" data-e="Notes"></a><a href="/data/" data-z="数据" data-e="Data"></a><a href="/about/" data-z="关于" data-e="About"></a></nav></nav>
+<nav class="snav" id="snav" aria-label="站点导航"><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/#grid" data-z="模组" data-e="Mods"></a><a href="/photos/" data-z="相册" data-e="Photos"></a><a href="/notes/" data-z="随手记" data-e="Notes"></a><a href="/data/" data-z="数据" data-e="Data"></a><a href="/install/" data-z="安装" data-e="Install"></a><a href="/about/" data-z="关于" data-e="About"></a></nav></nav>
 <div class="wrap">
 <h1><span class="z">数据来源与口径</span><span class="e">Where the numbers come from</span></h1>
 <p class="z">站上出现的下载、订阅、收藏、浏览、推荐、星标，全部来自平台自己的公开接口，脚本定时去拉，没有一个是手填的，也没有在这个站上埋点统计访客。</p>
@@ -206,9 +220,9 @@
 </ul>
 
 <h2><span class="z">当前数字</span><span class="e">Current numbers</span></h2>
-<p class="z">各平台最近一次成功抓取：Steam 15:00 · Nexus 15:00 · GitHub 15:00。</p><p class="e">Last successful fetch per platform: Steam 15:00 · Nexus 15:00 · GitHub 15:00.</p>
-<p class="z">这次运行：<b>2026-12-08 15:00</b>。表里每行都能点目录名去平台自己看。</p>
-<p class="e">This run: <b>2026-12-08 15:00</b>. Click a platform link on each mod page to check it yourself.</p>
+<p class="z">各平台最近一次成功抓取：Steam 15:04 · Nexus 15:04 · GitHub 15:04。</p><p class="e">Last successful fetch per platform: Steam 15:04 · Nexus 15:04 · GitHub 15:04.</p>
+<p class="z">这次运行：<b>2026-12-08 15:04</b>。表里每行都能点目录名去平台自己看。</p>
+<p class="e">This run: <b>2026-12-08 15:04</b>. Click a platform link on each mod page to check it yourself.</p>
 <div class="tw"><table class="dt"><thead><tr><th>模组</th><th>目录</th><th>Steam 工坊</th><th>Nexus</th><th>GitHub</th></tr></thead><tbody><tr><td>地图任务标记</td><td class="mono">rimworld/Map Quest Marker</td><td>订阅 10 · 收藏 3 · 浏览 60</td><td>下载 1 · 独立 1 · 推荐 0</td><td>星标 0 · fork 0</td></tr><tr><td>姓名文化</td><td class="mono">rimworld/MicvChanChineseNames</td><td class="nx">—</td><td class="nx">—</td><td>星标 0 · fork 0</td></tr></tbody></table></div>
 <p class="ok">这次全部抓到了，没有失败项。</p>
 
