@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据来源与口径 · MicVChan</title>
+<meta name="description" content="站上每个下载数、订阅数、星标的来源接口与统计口径。">
+<link rel="canonical" href="https://micvchan.github.io/data/">
+<link rel="icon" href="/og.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://micvchan.github.io/data/">
+<meta property="og:title" content="数据来源与口径 · MicVChan">
+<meta property="og:description" content="站上每个下载数、订阅数、星标的来源接口与统计口径。">
+<meta property="og:image" content="https://micvchan.github.io/og.png">
+<style>
+  :root{
+    --bg:#0d151d; --txt:#e6edf3; --dim:#8ba3b8; --faint:#6b8299;
+    --blue:#4da3ff; --green:#48d1a4; --line:#25384a; --glass:rgba(255,255,255,.045);
+    --spring:cubic-bezier(.2,1.34,.35,1); --press:cubic-bezier(.34,.66,.3,1);
+    --jelly:cubic-bezier(.2,1.52,.34,1); --sink:cubic-bezier(.3,.92,.34,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--txt);font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+  a{color:var(--blue)}
+  .aurora{position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:-1;filter:blur(70px);opacity:.5;pointer-events:none}
+  .aurora i{position:absolute;display:block;border-radius:50%}
+  .aurora i:nth-child(1){width:38vw;height:38vw;left:4%;top:2%;background:rgba(77,163,255,.32)}
+  .aurora i:nth-child(2){width:30vw;height:30vw;right:8%;top:6%;background:rgba(185,140,255,.26)}
+  .aurora i:nth-child(3){width:26vw;height:26vw;left:38%;top:18%;background:rgba(72,209,164,.13)}
+  .snav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:9px 18px;
+    background:rgba(13,21,29,calc(.74 * var(--navsolid,1)));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,0)}
+  .snav .bn{font-weight:700;color:var(--txt);text-decoration:none;font-size:15px;flex:none}
+  .snav .bn i{color:var(--blue);font-style:normal}
+  .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;flex:0 1 auto}
+  .snav nav::-webkit-scrollbar{display:none}
+  .snav nav a{padding:6px 10px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:13.5px;
+    white-space:nowrap;transition:color .2s,background .2s,scale .2s var(--press)}
+  .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+  .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
+  .snav nav a:active{scale:1.05 .9;translate:0 1px;transition:scale .1s var(--sink),translate .1s var(--sink)}
+  .lgbox{display:flex;gap:2px;flex:none;margin-right:2px}
+  .lg{padding:5px 9px;border-radius:8px;border:1px solid transparent;background:none;color:var(--faint);
+    font:inherit;font-size:12.5px;cursor:pointer;transition:color .2s,border-color .2s,scale .2s var(--press)}
+  .lg:hover{color:var(--txt)}
+  .lg.on{color:var(--txt);border-color:var(--line);background:var(--glass)}
+  .lg:active{translate:0 1px;scale:1.06 .88;transition:translate .1s var(--sink),scale .1s var(--sink)}
+  .wrap{max-width:760px;margin:0 auto;padding:34px 20px 80px}
+  h1{font-size:28px;margin:0 0 18px;letter-spacing:.3px}
+  h2{font-size:19px;margin:26px 0 10px}
+  p{margin:0 0 14px;color:#d3dee8}
+  ul{margin:0 0 14px;padding-left:22px;color:#d3dee8}
+  code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.92em}
+  blockquote{margin:0 0 14px;padding:2px 0 2px 14px;border-left:2px solid var(--line);color:var(--dim)}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
+  .links a{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
+    color:var(--txt);text-decoration:none;font-size:13.5px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 18px -18px rgba(0,0,0,.8);
+    transition:border-color .2s,translate .42s var(--jelly),scale .42s var(--jelly),box-shadow .3s}
+  .links a:hover{border-color:rgba(77,163,255,.5);translate:0 -2px}
+  .links a:active{translate:0 2px;scale:1.04 .93;box-shadow:inset 0 2px 6px rgba(0,0,0,.3),0 2px 6px -6px rgba(0,0,0,.9);transition:translate .12s var(--sink),scale .12s var(--sink)}
+  .now{display:flex;gap:9px;align-items:baseline;color:var(--faint);font-size:13.5px;margin:6px 0 0}
+  .now b{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;
+    box-shadow:0 0 0 3px rgba(72,209,164,.16);translate:0 -1px}
+  ul.notes{list-style:none;padding:0;margin:0}
+  ul.notes li{border-left:2px solid var(--line);padding:0 0 2px 16px;margin:0 0 22px}
+  ul.notes time{display:block;font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:4px}
+  ul.notes p{margin:0}
+  .pgrid{columns:4;column-gap:8px;margin-top:18px}
+  .pgrid a{position:relative;display:block;margin:0 0 8px;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:zoom-in;
+    box-shadow:0 10px 22px -20px rgba(0,0,0,.8);
+    break-inside:avoid;transition:translate .42s var(--jelly),scale .42s var(--jelly),border-color .2s,box-shadow .3s}
+  .pgrid a:hover{translate:0 -2px;border-color:rgba(77,163,255,.45)}
+  .pgrid a:active{translate:0 2px;scale:1.02 .95;box-shadow:inset 0 2px 8px rgba(0,0,0,.35);transition:translate .12s var(--sink),scale .12s var(--sink)}
+  .pgrid img{width:100%;height:auto;display:block}
+  /* —— 文字：按下去像按软胶键，字形被压扁沉进去，松手弹回 —— */
+  .wrap h1,.wrap h2{transform-origin:0 92%;
+    transition:scale .46s var(--jelly),translate .46s var(--jelly),color .2s,text-shadow .3s}
+  .wrap p{transform-origin:0 92%;transition:scale .46s var(--jelly),translate .46s var(--jelly)}
+  .wrap h1:active,.wrap h2:active,.wrap h1.dn,.wrap h2.dn{
+    translate:0 2px;scale:1.055 .885;text-shadow:0 1px 0 rgba(0,0,0,.28);
+    transition:scale .1s var(--sink),translate .1s var(--sink)}
+  .wrap p:active,.wrap p.dn{translate:0 1px;scale:1.02 .955;transition:scale .1s var(--sink),translate .1s var(--sink)}
+  /* —— 相册图：微液态果冻，扫过鼓一下、光跟着走，按下凹进去 —— */
+  @keyframes blob{0%{border-radius:12px}45%{border-radius:20px 27px 15px 24px}100%{border-radius:15px 21px 26px 16px}}
+  .pgrid a::after{content:"";position:absolute;left:0;top:0;width:220px;height:220px;border-radius:50%;
+    pointer-events:none;opacity:0;will-change:transform;
+    background:radial-gradient(circle,rgba(190,225,255,.28),rgba(190,225,255,0) 68%);
+    transform:translate3d(calc(var(--mx,110px) - 110px),calc(var(--my,110px) - 110px),0);
+    transition:transform .26s ease-out,opacity .32s}
+  .pgrid a:hover{animation:blob 3.4s ease-in-out infinite alternate}
+  .pgrid a img{transition:scale .7s var(--jelly),filter .45s}
+  .pgrid a:hover img{scale:1.05;filter:saturate(1.12) brightness(1.02)}
+  .pgrid a:hover::after{opacity:1}
+  .pgrid a:active,.pgrid a.dn{animation:blob 1.1s ease-in-out infinite alternate}
+  .pgrid a:active img,.pgrid a.dn img{scale:1.04 .93;transition:scale .1s var(--sink)}
+  .pgrid a:active::after,.pgrid a.dn::after{opacity:1;
+    background:radial-gradient(circle,rgba(10,20,35,.3),rgba(10,20,35,0) 70%)}
+  .pview{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:12px;padding:24px;background:rgba(6,10,14,.9);
+    backdrop-filter:blur(8px);cursor:zoom-out}
+  .pview[hidden]{display:none}
+  .pview img{max-width:100%;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .pview p{margin:0;color:var(--dim);font-size:13.5px;text-align:center}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);
+    color:var(--faint);font-size:12.5px}
+  /* —— 数据页的表格 —— */
+  .tw{overflow-x:auto;margin:4px 0 18px}
+  table.dt{width:100%;min-width:660px;border-collapse:collapse;font-size:13.5px}
+  table.dt th{text-align:left;color:var(--faint);font-weight:600;font-size:12.5px;
+    padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.dt td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.06);color:#c9d8e5;vertical-align:top}
+  table.dt td:nth-child(n+3){white-space:nowrap}
+  table.dt td.mono{font-family:Consolas,monospace;font-size:11.8px;color:var(--faint);white-space:nowrap}
+  table.dt td.nx{color:var(--faint);text-align:center}
+  .bad{color:var(--orange);font-size:13px}
+  .ok{color:var(--green);font-size:13px}
+  footer a{color:var(--faint)}
+  .z,.e{display:none}
+  html[lang^="zh"] .z{display:revert}
+  html[lang^="en"] .e{display:revert}
+  @media(max-width:900px){ .pgrid{columns:3} }
+  @media(max-width:660px){ .snav{padding:8px 12px;gap:10px} .snav nav a{padding:5px 8px;font-size:13px}
+    .wrap{padding:22px 14px 60px} h1{font-size:23px} body{font-size:15px} .pgrid{columns:2} }
+  /* —— 统一按钮手感：全站照抄 RimWorld 游戏分类键那一下 —— */
+  .lg,.links a,.snav nav a{
+    transform:none;translate:0 0;scale:1 1;
+    transition:translate .42s var(--jelly),scale .42s var(--jelly),
+      background .18s,border-color .18s,color .2s,box-shadow .3s}
+  .lg:hover,.links a:hover,.snav nav a:hover{
+    transform:none;translate:0 -1.5px}
+  .lg:active,.links a:active,.snav nav a:active{
+    transform:none;transition:translate .1s var(--sink),scale .1s var(--sink);
+    translate:0 1.5px;scale:1.05 .9}
+  /* —— 触屏没有真的悬停，点一下不该留下"抬起来"的状态 —— */
+  @media (hover:none){
+    .lg:hover,.links a:hover,.snav nav a:hover{translate:0 0}
+    .pgrid a:hover{translate:0 0;animation:none}
+    .pgrid a:hover img{scale:1;filter:none}
+  }
+  /* —— 系统里开了"减少动态效果"：只留颜色变化 —— */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+    .lg:hover,.links a:hover,.snav nav a:hover{translate:0 0}
+    .pgrid a:hover{translate:0 0;animation:none}
+    .pgrid a:hover img{scale:1;filter:none}
+  }
+  /* —— 页内搜索与筛选：随手记、相册共用 —— */
+  .ftools{display:block;margin:20px 0 2px}
+  .fsearch{width:100%}
+  .frow{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+  .flab{flex:none;font-size:12px;color:var(--faint);letter-spacing:.5px}
+  .fsearch input{width:100%;padding:9px 13px;border-radius:11px;border:1px solid var(--line);
+    background:rgba(255,255,255,.045);color:var(--txt);font:inherit;font-size:14px;outline:none;
+    transition:border-color .2s,background .2s}
+  .fsearch input::placeholder{color:var(--faint)}
+  .fsearch input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.075)}
+  .fchips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;
+    color:var(--dim);font:inherit;font-size:13px;cursor:pointer;
+    transition:background .18s,border-color .18s,color .2s,translate .4s var(--jelly),scale .4s var(--jelly)}
+  .chip:hover{color:var(--txt);border-color:#33506b;translate:0 -1px}
+  .chip:active{translate:0 1px;scale:1.04 .93;transition:translate .12s var(--sink),scale .12s var(--sink)}
+  .chip.on{background:rgba(77,163,255,.16);border-color:rgba(77,163,255,.4);color:var(--txt)}
+  .fcount{font-size:12.5px;color:var(--faint);margin:8px 0 16px}
+  .fempty{font-size:14px;color:var(--dim);margin:0}
+  @view-transition{navigation:auto}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="snav" id="snav" aria-label="站点导航"><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/#grid" data-z="模组" data-e="Mods"></a><a href="/photos/" data-z="相册" data-e="Photos"></a><a href="/notes/" data-z="随手记" data-e="Notes"></a><a href="/data/" data-z="数据" data-e="Data"></a><a href="/about/" data-z="关于" data-e="About"></a></nav></nav>
+<div class="wrap">
+<h1><span class="z">数据来源与口径</span><span class="e">Where the numbers come from</span></h1>
+<p class="z">站上出现的下载、订阅、收藏、浏览、推荐、星标，全部来自平台自己的公开接口，脚本定时去拉，没有一个是手填的，也没有在这个站上埋点统计访客。</p>
+<p class="e">Every download, subscription, favourite, view, endorsement and star shown on this site comes straight from the platform's own public API, pulled on a schedule. Nothing is hand-typed, and this site runs no visitor tracking.</p>
+
+<h2><span class="z">三个平台各给什么</span><span class="e">What each platform gives</span></h2>
+<div class="tw"><table class="dt"><thead><tr><th><span class="z">平台</span><span class="e">Platform</span></th>
+<th><span class="z">能拿到</span><span class="e">Provides</span></th>
+<th><span class="z">拿不到</span><span class="e">Does not provide</span></th></tr></thead><tbody>
+<tr><td>Steam 工坊</td><td><span class="z">订阅数、收藏数、页面浏览数、两者累计</span><span class="e">subscribers, favourites, page views, and their lifetime totals</span></td>
+<td><span class="z">下载次数（Steam 不公开）</span><span class="e">download counts (not published)</span></td></tr>
+<tr><td>Nexus Mods</td><td><span class="z">下载次数、独立下载、推荐数</span><span class="e">downloads, unique downloads, endorsements</span></td>
+<td><span class="z">浏览数</span><span class="e">page views</span></td></tr>
+<tr><td>GitHub</td><td><span class="z">星标、fork 数</span><span class="e">stars, forks</span></td>
+<td><span class="z">下载次数（在 Releases 附件上才有）</span><span class="e">downloads (only per release asset)</span></td></tr>
+</tbody></table></div>
+
+<h2><span class="z">口径上的几件事</span><span class="e">Caveats worth knowing</span></h2>
+<ul>
+<li><span class="z">Steam 的「浏览」是创意工坊页面被打开的次数，作者自己点开也算，所以它只说明有人点进来过，不等于下载。</span>
+<span class="e">Steam's "views" counts workshop page opens, including the author's own clicks. It means someone looked, not that they downloaded.</span></li>
+<li><span class="z">Nexus 的「下载」按文件发放次数算，同一个账号重复下载会重复计数；「独立下载」按不重复的账号算。</span>
+<span class="e">Nexus "downloads" counts file deliveries, repeats included; "unique downloads" counts distinct accounts.</span></li>
+<li><span class="z">脚本每 6 小时抓一次，页面上写的是抓到的那个时刻的数字，不是此刻。</span>
+<span class="e">The script pulls every 6 hours; the site shows the numbers as of that fetch, not "right now".</span></li>
+<li><span class="z">某一项抓失败就沿用上一次的值并标出来，绝不当成 0 写。</span>
+<span class="e">If a fetch fails, the previous number stays and gets flagged — never silently turned into a zero.</span></li>
+<li><span class="z">只统计公开渠道上有的模组，没上任何平台的模组不显示数据块。</span>
+<span class="e">Only mods with a public channel get a stats block; unpublished ones show none.</span></li>
+</ul>
+
+<h2><span class="z">当前数字</span><span class="e">Current numbers</span></h2>
+<p class="z">各平台最近一次成功抓取：Steam 13:40 · Nexus 13:40 · GitHub 13:40。</p><p class="e">Last successful fetch per platform: Steam 13:40 · Nexus 13:40 · GitHub 13:40.</p>
+<p class="z">这次运行：<b>2026-12-08 13:40</b>。表里每行都能点目录名去平台自己看。</p>
+<p class="e">This run: <b>2026-12-08 13:40</b>. Click a platform link on each mod page to check it yourself.</p>
+<div class="tw"><table class="dt"><thead><tr><th>模组</th><th>目录</th><th>Steam 工坊</th><th>Nexus</th><th>GitHub</th></tr></thead><tbody><tr><td>地图任务标记</td><td class="mono">rimworld/Map Quest Marker</td><td>订阅 10 · 收藏 3 · 浏览 60</td><td>下载 1 · 独立 1 · 推荐 0</td><td>星标 0 · fork 0</td></tr><tr><td>姓名文化</td><td class="mono">rimworld/MicvChanChineseNames</td><td class="nx">—</td><td class="nx">—</td><td>星标 0 · fork 0</td></tr></tbody></table></div>
+<p class="ok">这次全部抓到了，没有失败项。</p>
+
+<footer>MicVChan · <a href="/"><span class="z">看板</span><span class="e">Home</span></a> /
+  <a href="/posts/"><span class="z">文章</span><span class="e">Writing</span></a> /
+  <a href="/photos/"><span class="z">相册</span><span class="e">Photos</span></a> /
+  <a href="/notes/"><span class="z">随手记</span><span class="e">Notes</span></a> /
+  <a href="/data/"><span class="z">数据来源</span><span class="e">Data</span></a> /
+  <a href="/about/"><span class="z">关于</span><span class="e">About</span></a></footer>
+</div>
+<script>
+(function(){
+  var KEY = "micv_lang";
+  var qs = new URLSearchParams(location.search).get("lang");
+  var saved = qs || "";
+  try { saved = saved || localStorage.getItem(KEY) || ""; } catch(e){}
+  if(!saved){
+    var n = (navigator.language || "zh").toLowerCase();
+    saved = n.indexOf("zh") === 0 ? "zh" : "en";
+  }
+  set(saved);
+  function set(l){
+    document.documentElement.lang = l === "en" ? "en" : "zh-CN";
+    var bs = document.querySelectorAll(".lg");
+    for(var i = 0; i < bs.length; i++){
+      bs[i].classList.toggle("on", bs[i].getAttribute("data-l") === l);
+    }
+    var els = document.querySelectorAll("#snav [data-e]");
+    for(var j = 0; j < els.length; j++){
+      var a = els[j];
+      a.textContent = l === "en" ? a.getAttribute("data-e") : a.getAttribute("data-z");
+    }
+    try { localStorage.setItem(KEY, l); } catch(e){}
+    document.dispatchEvent(new Event("micv-lang"));
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".lg") : null;
+    if(!b) return;
+    set(b.getAttribute("data-l"));
+  });
+  /* 文字按压 + 相册图的液态反馈（手机上的 :active 不靠谱，用指针事件兜底） */
+  (function(){
+    var TXT = ".wrap h1,.wrap h2,.wrap p,.pgrid a";
+    var held = [], pdown = false, pcur = null;
+    function clear(){ while(held.length) held.pop().classList.remove("dn"); pcur = null; }
+    function pick(x, y){
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest(TXT) : null;
+    }
+    function hold(t){
+      if(t === pcur) return;
+      clear();
+      if(t){ t.classList.add("dn"); held.push(t); pcur = t; }
+    }
+    document.addEventListener("pointerdown", function(e){
+      pdown = true;
+      hold(e.target && e.target.closest ? e.target.closest(TXT) : null);
+    }, {passive: true});
+    /* 按住拖动：手指扫过谁就按谁，前一个自己弹回去 */
+    document.addEventListener("pointermove", function(e){
+      if(!pdown) return;
+      hold(pick(e.clientX, e.clientY));
+    }, {passive: true});
+    function upPress(){ pdown = false; clear(); }
+    window.addEventListener("pointerup", upPress, {passive: true});
+    window.addEventListener("pointercancel", upPress, {passive: true});
+    window.addEventListener("blur", upPress);
+    var cur = null, box = null, pend = null, raf = 0;
+    function draw(){
+      raf = 0; if(!pend || !cur) return;
+      cur.style.setProperty("--mx", pend[0].toFixed(0) + "px");
+      cur.style.setProperty("--my", pend[1].toFixed(0) + "px");
+    }
+    function light(e){
+      var a = e.target && e.target.closest ? e.target.closest(".pgrid a") : null;
+      if(!a) return;
+      if(a !== cur || !box){ cur = a; box = a.getBoundingClientRect(); }
+      if(!box.width || !box.height) return;
+      pend = [e.clientX - box.left, e.clientY - box.top];
+      if(!raf) raf = requestAnimationFrame(draw);
+    }
+    window.addEventListener("scroll", function(){ box = null; }, {passive: true});
+    window.addEventListener("resize", function(){ box = null; });
+    document.addEventListener("pointermove", light, {passive: true});
+    document.addEventListener("touchmove", function(e){
+      var t = e.touches[0]; if(t) light(t);
+    }, {passive: true});
+  })();
+  /* 页内搜索与年份筛选：随手记、相册共用一套 data-f / data-y 接口 */
+  (function(){
+    var q = document.getElementById("fq"), chips = document.getElementById("fyears");
+    var box = document.querySelector("[data-fbox]");
+    if(!q || !box) return;
+    var items = box.querySelectorAll("[data-f]");
+    var year = "";
+    var TXT = {
+      zh: {all:"全部", ph:"搜内容里的词", hit:"项", year:"年份", none:"没有匹配的，换个词或按全部。"},
+      en: {all:"All", ph:"Search text", hit:"items", year:"Year", none:"Nothing matched — try another word or reset."}
+    };
+    function L(){
+      var h = (document.documentElement.lang || "zh").toLowerCase();
+      return h.indexOf("en") === 0 ? "en" : "zh";
+    }
+    function buildChips(){
+      if(!chips) return;
+      var ys = [], i;
+      for(i = 0; i < items.length; i++){
+        var y = items[i].getAttribute("data-y");
+        if(y && ys.indexOf(y) < 0) ys.push(y);
+      }
+      ys.sort().reverse();
+      var t = TXT[L()];
+      var html = '<button class="chip' + (year ? "" : " on") + '" data-y="">' + t.all + "</button>";
+      for(i = 0; i < ys.length; i++){
+        html += '<button class="chip' + (year === ys[i] ? " on" : "") + '" data-y="' + ys[i] + '">' + ys[i] + "</button>";
+      }
+      chips.innerHTML = html;
+    }
+    function apply(){
+      var k = q.value.trim().toLowerCase(), shown = 0, i;
+      for(i = 0; i < items.length; i++){
+        var el = items[i];
+        var okY = !year || el.getAttribute("data-y") === year;
+        var okQ = !k || (el.getAttribute("data-f") || "").indexOf(k) >= 0;
+        var on = okY && okQ;
+        el.style.display = on ? "" : "none";
+        if(on) shown++;
+      }
+      var t = TXT[L()], cnt = document.getElementById("fcount");
+      var lab = document.getElementById("lyear");
+      if(lab) lab.textContent = t.year;
+      if(cnt) cnt.textContent = shown === items.length
+        ? items.length + " " + t.hit
+        : shown + " / " + items.length + " " + t.hit;
+      var em = document.getElementById("fempty");
+      if(em){
+        em.textContent = shown ? "" : t.none;
+        em.style.display = shown ? "none" : "";
+      }
+      q.placeholder = t.ph;
+    }
+    q.addEventListener("input", apply);
+    if(chips) chips.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest(".chip") : null;
+      if(!b) return;
+      year = b.getAttribute("data-y") || "";
+      buildChips(); apply();
+    });
+    document.addEventListener("micv-lang", function(){ buildChips(); apply(); });
+    var qp = new URLSearchParams(location.search).get("q");
+    if(qp) q.value = qp;
+    buildChips(); apply();
+  })();
+  /* 相册：点开看大图 */
+  var grid = document.querySelector(".pgrid"), pv = document.getElementById("pv");
+  if(!grid || !pv) return;
+  var big = document.getElementById("pvi"), cz = pv.querySelector(".cz"), ce = pv.querySelector(".ce");
+  grid.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if(!a) return;
+    e.preventDefault();
+    big.src = a.getAttribute("href");
+    big.alt = a.getAttribute("data-z") || "";
+    cz.textContent = a.getAttribute("data-z") || "";
+    ce.textContent = a.getAttribute("data-e") || "";
+    pv.hidden = false;
+    document.body.style.overflow = "hidden";
+  });
+  pv.addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+  function close(){
+    pv.hidden = true;
+    big.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+})();
+</script>
+<script>
+/* 导航条只有在滚起来以后才起雾，页面顶部是整片，不留深色条 */
+(function(){
+  var raf = 0;
+  function upd(){
+    raf = 0;
+    var p = (window.scrollY || 0) / 40;
+    document.documentElement.style.setProperty("--navsolid", (p > 1 ? 1 : p).toFixed(3));
+  }
+  function onS(){ if(!raf) raf = requestAnimationFrame(upd); }
+  window.addEventListener("scroll", onS, {passive:true});
+  window.addEventListener("resize", onS);
+  upd();
+})();
+</script>
+</body>
+</html>
