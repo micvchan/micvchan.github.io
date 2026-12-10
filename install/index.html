@@ -18,6 +18,9 @@
     --blue:#4da3ff; --green:#48d1a4; --line:#25384a; --glass:rgba(255,255,255,.045);
     --spring:cubic-bezier(.2,1.34,.35,1); --press:cubic-bezier(.34,.66,.3,1);
     --jelly:cubic-bezier(.2,1.52,.34,1); --sink:cubic-bezier(.3,.92,.34,1);
+    --r-card:14px; --r-box:18px; --r-sm:10px; --r-pill:999px;
+    --panel:linear-gradient(180deg,rgba(26,36,47,.94),rgba(17,25,34,.96));
+    --panel-hi:inset 0 1px 0 rgba(255,255,255,.06);
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -36,13 +39,13 @@
   .snav .bn i{color:var(--blue);font-style:normal}
   .snav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;flex:0 1 auto}
   .snav nav::-webkit-scrollbar{display:none}
-  .snav nav a{padding:6px 10px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:13.5px;
+  .snav nav a{padding:6px 10px;border-radius:var(--r-sm);color:var(--dim);text-decoration:none;font-size:13.5px;
     white-space:nowrap;transition:color .2s,background .2s,scale .2s var(--press)}
   .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
   .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
   .snav nav a:active{scale:1.05 .9;translate:0 1px;transition:scale .1s var(--sink),translate .1s var(--sink)}
   .lgbox{display:flex;gap:2px;flex:none;margin-right:2px}
-  .lg{padding:5px 9px;border-radius:8px;border:1px solid transparent;background:none;color:var(--faint);
+  .lg{padding:5px 9px;border-radius:var(--r-sm);border:1px solid transparent;background:none;color:var(--faint);
     font:inherit;font-size:12.5px;cursor:pointer;transition:color .2s,border-color .2s,scale .2s var(--press)}
   .lg:hover{color:var(--txt)}
   .lg.on{color:var(--txt);border-color:var(--line);background:var(--glass)}
@@ -55,7 +58,7 @@
   code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.92em}
   blockquote{margin:0 0 14px;padding:2px 0 2px 14px;border-left:2px solid var(--line);color:var(--dim)}
   .links{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
-  .links a{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
+  .links a{padding:8px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--glass);
     color:var(--txt);text-decoration:none;font-size:13.5px;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 18px -18px rgba(0,0,0,.8);
     transition:border-color .2s,translate .42s var(--jelly),scale .42s var(--jelly),box-shadow .3s}
@@ -69,7 +72,7 @@
   ul.notes time{display:block;font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:4px}
   ul.notes p{margin:0}
   .pgrid{columns:4;column-gap:8px;margin-top:18px}
-  .pgrid a{position:relative;display:block;margin:0 0 8px;border-radius:12px;overflow:hidden;
+  .pgrid a{position:relative;display:block;margin:0 0 8px;border-radius:var(--r-card);overflow:hidden;
     border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:zoom-in;
     box-shadow:0 10px 22px -20px rgba(0,0,0,.8);
     break-inside:avoid;transition:translate .42s var(--jelly),scale .42s var(--jelly),border-color .2s,box-shadow .3s}
@@ -85,7 +88,7 @@
     transition:scale .1s var(--sink),translate .1s var(--sink)}
   .wrap p:active,.wrap p.dn{translate:0 1px;scale:1.02 .955;transition:scale .1s var(--sink),translate .1s var(--sink)}
   /* —— 相册图：微液态果冻，扫过鼓一下、光跟着走，按下凹进去 —— */
-  @keyframes blob{0%{border-radius:12px}45%{border-radius:20px 27px 15px 24px}100%{border-radius:15px 21px 26px 16px}}
+  @keyframes blob{0%{box-shadow:0 10px 22px -20px rgba(0,0,0,.8)}100%{box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}}
   .pgrid a::after{content:"";position:absolute;left:0;top:0;width:220px;height:220px;border-radius:50%;
     pointer-events:none;opacity:0;will-change:transform;
     background:radial-gradient(circle,rgba(190,225,255,.28),rgba(190,225,255,0) 68%);
@@ -103,7 +106,7 @@
     justify-content:center;gap:12px;padding:24px;background:rgba(6,10,14,.9);
     backdrop-filter:blur(8px);cursor:zoom-out}
   .pview[hidden]{display:none}
-  .pview img{max-width:100%;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .pview img{max-width:100%;max-height:80vh;border-radius:var(--r-card);box-shadow:0 20px 60px rgba(0,0,0,.55)}
   .pview p{margin:0;color:var(--dim);font-size:13.5px;text-align:center}
   footer{margin-top:44px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);
     color:var(--faint);font-size:12.5px}
@@ -120,7 +123,7 @@
   .ok{color:var(--green);font-size:13px}
   /* —— 安装页：可折叠的包内清单 —— */
   .pks{margin:6px 0 18px}
-  details.pk{border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:0 12px;margin:0 0 10px;
+  details.pk{border:1px solid rgba(255,255,255,.09);border-radius:var(--r-sm);padding:0 12px;margin:0 0 10px;
     background:var(--glass);transition:border-color .2s}
   details.pk[open]{border-color:rgba(77,163,255,.35)}
   details.pk summary{cursor:pointer;padding:11px 0;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
@@ -129,13 +132,19 @@
   details.pk summary::before{content:"+";color:var(--blue);font-family:Consolas,monospace;font-size:13px}
   details.pk[open] summary::before{content:"−"}
   table.dt td.hash{font-size:11.2px;white-space:normal;word-break:break-all;color:#9fb4c7}
-  pre.code{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:9px;
+  pre.code{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-sm);
     padding:11px 13px;overflow-x:auto;font-family:Consolas,monospace;font-size:12.5px;color:#c9d8e5}
   ol li{margin:0 0 9px}
   footer a{color:var(--faint)}
   .z,.e{display:none}
   html[lang^="zh"] .z{display:revert}
   html[lang^="en"] .e{display:revert}
+
+  /* —— 圆角走连续曲率：Chrome/Edge 139+ 生效，Safari/Firefox 自动退回普通圆角 —— */
+  @supports (corner-shape: squircle){
+    .pgrid a,.pview img,.links a,.lg,.snav nav a,details.pk,pre.code,.fsearch input,.chip,
+    .post,.card,.stat,.hero,.logbox,.giscus{corner-shape:squircle}
+  }
   @media(max-width:900px){ .pgrid{columns:3} }
   @media(max-width:660px){ .snav{padding:8px 12px;gap:10px} .snav nav a{padding:5px 8px;font-size:13px}
     .wrap{padding:22px 14px 60px} h1{font-size:23px} body{font-size:15px} .pgrid{columns:2} }
@@ -168,13 +177,13 @@
   .fsearch{width:100%}
   .frow{display:flex;gap:8px;align-items:center;margin:8px 0 0}
   .flab{flex:none;font-size:12px;color:var(--faint);letter-spacing:.5px}
-  .fsearch input{width:100%;padding:9px 13px;border-radius:11px;border:1px solid var(--line);
+  .fsearch input{width:100%;padding:9px 13px;border-radius:var(--r-sm);border:1px solid var(--line);
     background:rgba(255,255,255,.045);color:var(--txt);font:inherit;font-size:14px;outline:none;
     transition:border-color .2s,background .2s}
   .fsearch input::placeholder{color:var(--faint)}
   .fsearch input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.075)}
   .fchips{display:flex;gap:6px;flex-wrap:wrap}
-  .chip{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;
+  .chip{padding:6px 11px;border-radius:var(--r-pill);border:1px solid var(--line);background:transparent;
     color:var(--dim);font:inherit;font-size:13px;cursor:pointer;
     transition:background .18s,border-color .18s,color .2s,translate .4s var(--jelly),scale .4s var(--jelly)}
   .chip:hover{color:var(--txt);border-color:#33506b;translate:0 -1px}
@@ -187,7 +196,7 @@
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav class="snav" id="snav" aria-label="站点导航"><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/mods/" data-z="模组" data-e="Mods"></a><a href="/photos/" data-z="相册" data-e="Photos"></a><a href="/notes/" data-z="随手记" data-e="Notes"></a><a href="/data/" data-z="数据" data-e="Data"></a><a href="/install/" data-z="安装" data-e="Install"></a><a href="/about/" data-z="关于" data-e="About"></a></nav></nav>
+<nav class="snav" id="snav" aria-label="站点导航"><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/mods/" data-z="模组" data-e="Mods"></a><a href="/games/" data-z="游戏" data-e="Games"></a><a href="/photos/" data-z="相册" data-e="Photos"></a><a href="/notes/" data-z="随手记" data-e="Notes"></a><a href="/data/" data-z="数据" data-e="Data"></a><a href="/install/" data-z="安装" data-e="Install"></a><a href="/about/" data-z="关于" data-e="About"></a></nav></nav>
 <div class="wrap">
 <h1><span class="z">安装与来源</span><span class="e">Where to get it</span></h1>
 <p class="z">这个站不放安装包，也没有下载按钮。想装就去 Steam 创意工坊或 Nexus Mods，我只在这几个地方发。</p>
@@ -258,7 +267,7 @@
 <h2><span class="z">出问题了往哪说</span><span class="e">Where to report problems</span></h2>
 <p class="z">Steam 工坊页面的评论区、Nexus 模组页的 Posts、GitHub 仓库的 Issues，三处我都会看。报错请带上 <code>Player.log</code> 里那几行红字和游戏版本，光说「不能用」我猜不出来。</p>
 <p class="e">I read the Steam Workshop comments, the Posts tab on Nexus, and GitHub Issues. Please include the red lines from <code>Player.log</code> and your game version — "it doesn't work" alone leaves me guessing.</p>
-<p class="mnote"><span class="z">本页清单生成于 2026-12-09 01:06。</span><span class="e">File lists generated 2026-12-09 01:06.</span></p>
+<p class="mnote"><span class="z">本页清单生成于 2026-12-11 05:57。</span><span class="e">File lists generated 2026-12-11 05:57.</span></p>
 
 <footer>MicVChan · <a href="/"><span class="z">看板</span><span class="e">Home</span></a> /
   <a href="/posts/"><span class="z">文章</span><span class="e">Writing</span></a> /
