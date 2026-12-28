@@ -6,7 +6,7 @@
 <title>随手记 · MicVChan</title>
 <meta name="description" content="随手写的短句，关于模组、站点和折腾。">
 <link rel="canonical" href="https://micvchan.github.io/notes/">
-<link rel="icon" href="/og.png">
+<link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://micvchan.github.io/notes/">
 <meta property="og:title" content="随手记 · MicVChan">
@@ -19,9 +19,9 @@
     --spring:cubic-bezier(.2,1.34,.35,1); --press:cubic-bezier(.34,.66,.3,1);
     --jelly:cubic-bezier(.2,1.52,.34,1); --sink:cubic-bezier(.3,.92,.34,1);
     --r-card:22px; --r-box:26px; --r-sm:13px; --r-pill:999px;
-    --glass-fill:rgba(26,37,50,.40); --glass-line:rgba(255,255,255,.21);
-    --glass-hi:inset 0 1px 0 rgba(255,255,255,.17);
-    --glass-blur:blur(20px) saturate(1.45);
+    --glass-fill:rgba(28,39,52,.55); --glass-line:rgba(255,255,255,.14);
+    --glass-hi:inset 0 1px 0 rgba(255,255,255,.12);
+    --glass-blur:blur(16px) saturate(1.3);
     --panel:linear-gradient(180deg,rgba(26,36,47,.94),rgba(17,25,34,.96));
     --panel-hi:inset 0 1px 0 rgba(255,255,255,.06);
   }
@@ -45,7 +45,7 @@
   .snav nav a{padding:6px 10px;border-radius:var(--r-sm);color:var(--dim);text-decoration:none;font-size:13.5px;
     white-space:nowrap;transition:color .2s,background .2s,scale .2s var(--press)}
   .snav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
-  .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)}
+  .snav nav a.on{color:var(--txt);background:rgba(77,163,255,.16)} .snav nav a{display:inline-flex;align-items:center;gap:6px} .snav nav a .ic{width:15px;height:15px;flex:none}
   .snav nav a:active{scale:1.05 .9;translate:0 1px;transition:scale .1s var(--sink),translate .1s var(--sink)}
   .lgbox{display:flex;gap:2px;flex:none;margin-right:2px}
   .lg{padding:5px 9px;border-radius:var(--r-sm);border:1px solid transparent;background:none;color:var(--faint);
@@ -198,7 +198,7 @@
   /* —— 内容层也走玻璃：底下是柔光不是花图，透一层反而更干净 —— */
   .card,.post,.stat,.log,.giscus,.gcard{
     background-color:var(--glass-fill);
-    background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 42%);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 42%);
     -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
     border-color:var(--glass-line);
     box-shadow:var(--glass-hi),0 18px 42px -32px rgba(0,0,0,.95);
@@ -207,7 +207,7 @@
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav class="snav" id="snav" aria-label="站点导航"><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span><nav><a href="/" data-z="首页" data-e="Home"></a><a href="/posts/" data-z="文章" data-e="Writing"></a><a href="/mods/" data-z="模组" data-e="Mods"></a><a href="/photos/" data-z="相册" data-e="Photos"></a><a href="/notes/" class="on" data-z="随手记" data-e="Notes"></a><a href="/data/" data-z="数据" data-e="Data"></a><a href="/install/" data-z="安装" data-e="Install"></a><a href="/about/" data-z="关于" data-e="About"></a></nav></nav>
+<nav class="snav" id="snav" aria-label="站点导航"><span class="lgbox"><button type="button" class="lg" data-l="zh">中文</button><button type="button" class="lg" data-l="en">EN</button></span><nav><a href="/" data-z="首页" data-e="Home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V19h11v-8.5"/><path d="M10 19v-4h4v4"/></svg><span class="nt">首页</span></a><a href="/posts/" data-z="文章" data-e="Writing"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="13" height="16" rx="2"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg><span class="nt">文章</span></a><a href="/mods/" data-z="模组" data-e="Mods"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="12.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="12.5" width="7" height="7" rx="1.5"/><rect x="8.5" y="4.5" width="7" height="7" rx="1.5"/></svg><span class="nt">模组</span></a><a href="/photos/" data-z="相册" data-e="Photos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="m5.5 16 4.5-4 3 3 3.5-3.5 2.5 2.5"/></svg><span class="nt">相册</span></a><a href="/notes/" class="on" data-z="随手记" data-e="Notes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8l4 4v12H6z"/><path d="M14 4v4h4"/><path d="M9 11.5h6M9 15h6"/></svg><span class="nt">随手记</span></a><a href="/data/" data-z="数据" data-e="Data"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7.5 16v-4M12 16V8M16.5 16v-6"/></svg><span class="nt">数据</span></a><a href="/install/" data-z="安装" data-e="Install"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9"/><path d="m8.5 10 3.5 3.5L15.5 10"/><path d="M4.5 19.5h15"/></svg><span class="nt">安装</span></a><a href="/about/" data-z="关于" data-e="About"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 11v4"/><circle cx="12" cy="8.2" r="1" fill="currentColor" stroke="none"/></svg><span class="nt">关于</span></a></nav></nav>
 <div class="wrap">
 <h1><span class="z">随手记</span><span class="e">Notes</span></h1>
 <p class="z">想起一句就写一句，不攒。</p><p class="e">Short thoughts, written as they come.</p>
@@ -239,7 +239,7 @@
     var els = document.querySelectorAll("#snav [data-e]");
     for(var j = 0; j < els.length; j++){
       var a = els[j];
-      a.textContent = l === "en" ? a.getAttribute("data-e") : a.getAttribute("data-z");
+      var t=a.querySelector?a.querySelector(".nt"):null;if(t){t.textContent = l === "en" ? a.getAttribute("data-e") : a.getAttribute("data-z");}else{a.textContent = l === "en" ? a.getAttribute("data-e") : a.getAttribute("data-z");}
     }
     try { localStorage.setItem(KEY, l); } catch(e){}
     document.dispatchEvent(new Event("micv-lang"));
